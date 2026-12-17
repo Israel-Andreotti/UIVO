@@ -1,0 +1,34 @@
+#menu{position:fixed;inset:0;display:flex;z-index:10;overflow:auto;background:linear-gradient(90deg,rgba(3,4,6,.94) 0%,rgba(3,4,6,.78) 38%,rgba(3,4,6,.15) 75%,rgba(3,4,6,0) 100%)}
+#menu .box{width:min(460px,100%);padding:32px clamp(20px,6vw,72px);margin-block:auto}
+#menu h1{font-family:Creepster,serif;font-weight:400;font-size:clamp(76px,15vw,132px);line-height:.95;margin:0;color:#a80000;text-shadow:0 0 34px #4a0000,0 4px 0 #000;animation:flk 7s infinite}
+@keyframes flk{0%,92%,100%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.55}97%{opacity:1}}
+#menu .lead{color:#b5aea4;margin:10px 0 28px;font-size:15px;max-width:34ch}
+.panel{display:flex;flex-direction:column;gap:6px}
+.panel[hidden]{display:none}
+.mb{font:600 19px Inter,sans-serif;color:#d8d2c8;background:transparent;border:0;border-left:3px solid transparent;text-align:left;padding:12px 16px;min-height:48px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.mb:hover,.mb:focus-visible{background:rgba(160,0,0,.14);border-left-color:#b00;color:#fff;outline:none}
+.mb.primary{background:#7a0000;color:#fff;border-radius:4px;border-left:0;margin-bottom:8px}
+.mb.primary:hover,.mb.primary:focus-visible{background:#a00}
+.mb.back{font-size:15px;color:#999;margin-top:14px}
+#pCred{max-height:min(52vh,520px);overflow:auto;padding-right:8px;font-size:14px;color:#aaa}
+#pCred h3{font:600 15px Inter,sans-serif;color:#e0d8cc;margin:14px 0 4px}#pCred h3:first-child{margin-top:0}
+.cred{list-style:none;margin:0;padding:0}.cred li{padding:6px 0;border-bottom:1px solid #222}.cred a,.lic a{color:#d8d2c8}.cred span{color:#777;font-size:12px;white-space:nowrap}
+#think .caret{font-style:normal;opacity:.7;animation:blk .6s steps(1) infinite;margin-left:1px}@keyframes blk{50%{opacity:0}}
+#think{position:fixed;left:50%;bottom:max(17vh,100px);transform:translateX(-50%);width:min(640px,90vw);text-align:center;font:italic 17px/1.4 Inter,sans-serif;color:#efe6d8;text-shadow:0 2px 6px #000,0 0 2px #000;pointer-events:none;opacity:0;transition:opacity .4s;z-index:6}
+#pHow{max-height:min(52vh,520px);overflow:auto;padding-right:8px;font-size:14px;color:#aaa}
+#pHow h3{font:600 15px Inter,sans-serif;color:#e0d8cc;margin:14px 0 4px}
+#pHow h3:first-child{margin-top:0}
+#pHow p{margin:0 0 4px}
+#pHow b{color:#ddd}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin-top:6px}
+.keys kbd{font:600 12px Inter,sans-serif;color:#eee;background:#1d1d1f;border:1px solid #3a3a3a;border-bottom-width:2px;border-radius:4px;padding:2px 7px;justify-self:start;white-space:nowrap}
+.set{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:0 0 18px;font-size:13px;color:#aaa}
+.set label{display:flex;align-items:center;gap:8px}
+.set input{width:120px;accent-color:#a00;height:28px}
+#pSet .set{flex-direction:column;align-items:stretch;gap:14px;font-size:15px;color:#ccc;margin:0}
+#pSet .set label{justify-content:space-between}
+#pSet .set input{width:200px}
+#setbar{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:8;display:none;background:rgba(0,0,0,.7);padding:6px 14px;border-radius:8px}
+#setbar .set{margin:0}
+#menu .tiny{font-size:12px;color:#6a6560;margin-top:26px}
+@media(max-width:640px){#menu{background:rgba(3,4,6,.82);align-items:flex-start}#menu .box{padding-top:8vh}}

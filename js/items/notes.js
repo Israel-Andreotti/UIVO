@@ -1,0 +1,12 @@
+/* notes */
+const NOTES=[
+ {x:CAMP.x-1.3,z:CAMP.z+.6,y:groundY(CAMP.x-1.3,CAMP.z+.6)+.04,t:'Bilhete no acampamento',b:'Zé,\nfui pra estrada buscar ajuda. Deixei o galão reserva perto da barraca.\nSe for atravessar o riacho, vai devagar. Aquela coisa escuta cada passo na água.\n— Pedro',th:'Barulho na água... melhor atravessar pela ponte.'},
+ {x:cx(2.3)+.25,z:cz(9.6)+.25,y:CAB.base+.82,t:'Bilhete na mesa',b:'Marta,\nse voltar antes de mim, não saia depois que escurecer. Deixei a espingarda na parede.\nTem gasolina no galpão de ferramentas e na cabana do Seu Tonho, do outro lado da estrada.\n— J.',th:'Galpão de ferramentas... e a cabana do outro lado da estrada.'},
+ {x:HUNT.x-3.0,z:HUNT.z+2.05,y:HUNT.base+.68,t:'Diário do Seu Tonho',b:'Lua cheia de novo. Levou mais dois bezerros.\nChumbo não adianta, só deixa ele mais bravo. Derreti o crucifixo da capela e fiz umas balas.\nGuardei um galão aqui e outro nas ruínas. Se ele te farejar, prende o ar e reza.',th:'Balas de prata... então era isso.'},
+ {x:CHAPEL.x+.4,z:CHAPEL.z-CHAPEL.out*(CHAPEL.d/2-1.3),y:CHAPEL.base+1.01,t:'Página arrancada',b:'...e a fera não entra em casa de porta fechada sem antes arranhar e bater três vezes.\nNão abra. Não responda. Ela espera do lado de fora até cansar.',th:'Porta fechada só me dá tempo. E ele espera lá fora.'},
+ {x:BARN.x+4.3,z:BARN.z+2.8,y:BARN.base+1.52,t:'Recado no fardo de feno',b:'Subi o galão pro mezanino, longe dos ratos.\nO bicho não gosta de lugar alto, mas se te vir lá em cima, ele pula.',th:'O galão tá lá em cima, no mezanino.'},
+ {x:RUIN.x-1.2,z:RUIN.z+.8,y:groundAt(RUIN.x-1.2,RUIN.z+.8)+.02,t:'Papel meio queimado',b:'...ele ouve tudo. Joguei uma pedra longe e ele foi atrás do barulho.\nFoi assim que eu cheguei até o carro. Quase.',th:'Pedras. Dá pra jogar longe e distrair ele.'}];
+{const pm=new THREE.MeshLambertMaterial({color:0xd8cfb8,emissive:0x1a170f,side:THREE.DoubleSide}),lm=new THREE.MeshBasicMaterial({color:0x5a4a38});
+ NOTES.forEach((n,i)=>{const g=new THREE.Group();const pg=new THREE.Mesh(new THREE.PlaneGeometry(.22,.29),pm);pg.rotation.x=-Math.PI/2;pg.position.y=.012;g.add(pg);
+   for(let k=0;k<5;k++){const l=new THREE.Mesh(new THREE.PlaneGeometry(.15,.008),lm);l.rotation.x=-Math.PI/2;l.position.set(-.01,.014,-.09+k*.04);g.add(l)}
+   g.position.set(n.x,n.y,n.z);g.rotation.y=rand(-.6,.6);scene.add(g);pickups.push({g,type:'note',x:n.x,z:n.z,fy:n.y,note:n})})}

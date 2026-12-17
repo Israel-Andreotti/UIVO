@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Uivo</title>
+<meta name="claude:search" content="Jogo de terror em primeira pessoa no navegador: você está sozinho numa floresta escura à noite e um lobisomem te caça. Use a lanterna com cuidado, colete balas de prata e sobreviva. Estilo survival horror com som 3D, batimentos cardíacos e jumpscare. Funciona no computador e no celular.">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Creepster&family=Inter:wght@400;600&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/hud.css">
+<link rel="stylesheet" href="css/cutscene.css">
+<link rel="stylesheet" href="css/map.css">
+<link rel="stylesheet" href="css/backpack.css">
+<link rel="stylesheet" href="css/note.css">
+<link rel="stylesheet" href="css/menu.css">
+<link rel="stylesheet" href="css/theme.css">
+</head>
+<body>
+<div id="grain"></div><div id="leaf"></div><div id="slats"></div>
+<div id="hidebox"><div id="hs"></div><div id="hk" style="color:#999"></div>Ar<div class="bar" id="br"><i></i></div><div id="su" style="display:none">Farejando<div class="bar"><i></i></div></div></div>
+<div id="fx"><div id="vig"></div><div id="fear"></div><div id="red"></div><div id="grain"></div></div>
+<div id="hud"><div class="mc"><div class="mh"><svg viewBox="0 0 16 16" width="13" height="13"><path d="M8 1 L10 6 L15 6.5 L11 10 L12.3 15 L8 12.3 L3.7 15 L5 10 L1 6.5 L6 6 Z" fill="#c9423a"/></svg><span>MISSÃO</span></div><div class="mt" id="mtit"></div><div id="obj"></div><div class="mch" id="mchips"></div></div><div id="sub" style="display:none"></div></div>
+<div id="bars"><div id="hearts"></div>Fôlego<div class="bar" id="st"><i></i></div><span id="nzl">Barulho</span><div class="bar" id="nz"><i></i></div></div>
+<div id="act"><kbd id="actk">E</kbd><span id="actt"></span></div>
+<div id="tr"><div id="clock"><span id="clk">23:00</span></div><canvas id="mini" width="300" height="300"></canvas><div class="slot" id="sLight"><div class="bat"><svg viewBox="0 0 10 14" class="bolt"><path d="M6 0 L1 8 L4.5 8 L3.5 14 L9 5 L5.5 5Z" fill="#f2d35a"/></svg><b></b><b></b><b></b><b></b><i class="tip"></i></div><span class="k">F</span><span id="cellb"><kbd>R</kbd><i id="cellbn">0</i></span><svg viewBox="0 0 40 40"><path id="beam" d="M27 14 L40 4 L40 36 L27 26Z" fill="#ffe08a" opacity=".55"/><rect x="5" y="16" width="16" height="8" rx="2" fill="#5a5d62"/><path d="M21 13 L27 12 L27 28 L21 27Z" fill="#7a7e84"/><rect x="9" y="17.5" width="5" height="5" rx="1" fill="#2a2c30"/></svg></div>
+</div>
+<div id="inv">
+<div class="slot off" id="sGun" style="display:none"><span class="k">1</span><svg viewBox="0 0 40 40"><rect x="3" y="17" width="28" height="3" rx="1" fill="#8a8e94"/><rect x="3" y="21" width="22" height="2.5" rx="1" fill="#6a6e74"/><path d="M24 19 L36 19 L38 27 L33 28 L30 23 L24 23Z" fill="#7a4a26"/><rect x="25" y="23" width="2" height="4" fill="#444"/></svg><span class="n" id="nAmmo">0</span></div>
+<div class="slot off" id="sRock" style="display:none"><span class="k">2</span><svg viewBox="0 0 40 40"><path d="M9 26 L13 16 L22 13 L30 17 L32 26 L24 31 L14 31Z" fill="#8a8880"/><path d="M13 16 L22 13 L24 20 L15 22Z" fill="#a9a79f"/></svg><span class="n" id="nRock">0</span></div>
+<div class="slot off" id="sSpray" style="display:none"><span class="k">3</span><svg viewBox="0 0 40 40"><rect x="13" y="12" width="13" height="24" rx="3" fill="#d8601a"/><rect x="13" y="19" width="13" height="9" fill="#e8e0c8"/><rect x="15" y="6" width="9" height="6" rx="1" fill="#1a1a1a"/><rect x="22" y="7" width="6" height="2.5" fill="#1a1a1a"/><path d="M29 7 L36 3 M29 8.5 L37 8.5 M29 10 L36 14" stroke="#f0a060" stroke-width="1.3"/></svg><span class="n" id="nSpray">0</span></div>
+<div class="slot off" id="sMed" style="display:none"><span class="k">4</span><svg viewBox="0 0 40 40"><rect x="7" y="11" width="26" height="20" rx="3" fill="#dcd8d0"/><rect x="16" y="11" width="8" height="3" fill="#bdb8ae"/><rect x="17.5" y="15" width="5" height="13" fill="#b51c1c"/><rect x="13.5" y="19" width="13" height="5" fill="#b51c1c"/></svg><span class="n" id="nMed">0</span></div>
+<div class="slot off" id="sCell" style="display:none"><span class="k">5</span><svg viewBox="0 0 40 40"><rect x="15" y="6" width="10" height="3" rx="1" fill="#9a9a9a"/><rect x="12" y="9" width="16" height="26" rx="2.5" fill="#d8b81a"/><rect x="12" y="26" width="16" height="9" rx="2" fill="#2a2a2a"/><path d="M21 13 L16 21 L20 21 L18 27 L24 18 L20 18Z" fill="#2a2a2a"/></svg><span class="n" id="nCell">0</span></div>
+<div class="slot empty" id="sE0"><span class="k">1</span></div><div class="slot empty" id="sE1"><span class="k">2</span></div><div class="slot empty" id="sE2"><span class="k">3</span></div>
+<div class="slot off" id="sCarBat" style="display:none"><svg viewBox="0 0 40 40"><rect x="6" y="13" width="28" height="20" rx="2" fill="#1d1d1a"/><rect x="6" y="13" width="28" height="5" fill="#2a4a8a"/><rect x="10" y="9" width="5" height="4" fill="#b02020"/><rect x="25" y="9" width="5" height="4" fill="#888"/><text x="20" y="29" fill="#8a9a6a" font-size="8" text-anchor="middle" font-family="monospace">12V</text></svg></div>
+<div class="slot off" id="sCan" style="display:none"><svg viewBox="0 0 40 40"><path d="M10 12 L26 12 L31 17 L31 33 L10 33Z" fill="#a01c12"/><rect x="13" y="7" width="9" height="4" rx="1" fill="#333"/><path d="M26 12 L31 8 L33 10 L29 14Z" fill="#333"/><rect x="13" y="19" width="14" height="8" fill="#7a6a20"/></svg></div>
+</div>
+
+<div id="msg"></div><div id="tip"></div><div id="fuelui"><svg viewBox="0 0 240 120" width="240" height="120">
+ <defs><clipPath id="fcClip"><path d="M18 34 L58 34 L70 46 L70 104 L18 104Z"/></clipPath>
+  <linearGradient id="fcLiq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8c040"/><stop offset="1" stop-color="#a07810"/></linearGradient></defs>
+ <path d="M18 34 L58 34 L70 46 L70 104 L18 104Z" fill="#5a120c" stroke="#c03020" stroke-width="2.5"/>
+ <g clip-path="url(#fcClip)"><rect id="fcLvl" x="16" y="40" width="58" height="66" fill="url(#fcLiq)" opacity=".85"/>
+  <path id="fcWave" d="M10 40 Q22 36 34 40 T58 40 T82 40 L82 44 L10 44Z" fill="#f0d060" opacity=".8"/></g>
+ <rect x="24" y="24" width="18" height="9" rx="2" fill="#333"/><path d="M58 34 L68 24 L73 28 L64 38Z" fill="#333"/>
+ <g id="fcDrops"><circle class="drop" cx="76" cy="30" r="2.4"/><circle class="drop d2" cx="78" cy="30" r="2"/><circle class="drop d3" cx="74" cy="30" r="1.8"/></g>
+ <g id="fgDial" transform="translate(168 86)">
+  <path d="M-52 0 A52 52 0 0 1 52 0" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="8" stroke-linecap="round"/>
+  <path id="fgArc" d="M-52 0 A52 52 0 0 1 52 0" fill="none" stroke="#e8c040" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+  <g stroke="#ddd" stroke-width="2"><line x1="-44" y1="0" x2="-36" y2="0"/><line x1="-31" y1="-31" x2="-25.5" y2="-25.5"/><line x1="0" y1="-44" x2="0" y2="-36"/><line x1="31" y1="-31" x2="25.5" y2="-25.5"/><line x1="44" y1="0" x2="36" y2="0"/></g>
+  <text x="-50" y="18" fill="#e06050" font-size="13" font-weight="700" text-anchor="middle">E</text><text x="50" y="18" fill="#ddd" font-size="13" font-weight="700" text-anchor="middle">F</text>
+  <g id="fgNeedle"><line x1="0" y1="0" x2="-40" y2="0" stroke="#e33" stroke-width="3" stroke-linecap="round"/></g><circle r="6" fill="#222" stroke="#888" stroke-width="2"/>
+  <path d="M-8 -16 h8 v-2 h-8z M-9 -16 h10 v12 h-10z" fill="#888" transform="translate(4 34) scale(.8)"/></g>
+ <g id="fgUnk" transform="translate(168 70)"><text fill="#bbb" font-size="13" text-anchor="middle">despejando no tanque…</text></g>
+</svg><div id="fuelbar"><b></b></div><div id="fueltxt">Abastecendo</div></div>
+<div id="bag"><div class="bw">
+ <div class="bh"><b>Mochila</b><span class="cap" id="bcap"></span></div>
+ <div class="bb"><div><h4>Espaços</h4><div id="bgrid"></div><h4 style="margin-top:14px">Itens-chave e nas mãos</h4><div id="bkey"></div></div><div class="bd" id="bdet"></div></div>
+ <div class="bf"><div><h4>Estado</h4><div class="bst">
+   <span>Vida</span><div class="bar" id="bhp"><i></i></div><span id="bhpn"></span>
+   <span>Lanterna</span><div class="bar" id="blt"><i></i></div><span id="bltn"></span><span>Horário</span><span id="bclk" style="color:#d8d0c0"></span><span></span></div>
+   <h4 style="margin-top:12px">O que falta</h4><div id="bobj"></div></div>
+  <div><h4>Anotações</h4><div id="bnotes"></div></div></div>
+ <div class="bhelp"><span><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd>escolher</span><span><kbd>Enter</kbd>usar</span><span><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd>equipar</span><span><kbd>Q</kbd>largar</span><span><kbd>Tab</kbd>fechar</span></div>
+</div></div>
+<div id="batui"><svg viewBox="0 0 240 110" width="240" height="110">
+ <g transform="translate(60 58)">
+  <rect x="-44" y="-26" width="88" height="52" rx="4" fill="#1d1d1a" stroke="#5a4630" stroke-width="2"/><rect x="-44" y="-26" width="88" height="12" fill="#2a4a8a"/>
+  <rect x="-34" y="-36" width="14" height="10" fill="#7a2018"/><rect x="20" y="-36" width="14" height="10" fill="#555"/>
+  <g id="bcl1" transform="translate(-27 -44)"><path d="M-9 0 h18 v6 h-18z" fill="#b8913a"/><rect x="-2" y="-10" width="4" height="10" fill="#b8913a"/></g>
+  <g id="bcl2" transform="translate(27 -44)"><path d="M-9 0 h18 v6 h-18z" fill="#9a9a9a"/><rect x="-2" y="-10" width="4" height="10" fill="#9a9a9a"/></g>
+  <text x="0" y="12" fill="#8a9a6a" font-size="14" text-anchor="middle" font-family="Special Elite,monospace">12V</text>
+  <g id="bspark" opacity="0"><path d="M-27 -40 l-6 -8 l5 1 l-3 -7" stroke="#ffe070" stroke-width="2" fill="none"/><path d="M27 -40 l6 -8 l-5 1 l3 -7" stroke="#ffe070" stroke-width="2" fill="none"/></g>
+ </g>
+ <g transform="translate(170 56)"><circle r="30" fill="none" stroke="rgba(207,193,161,.15)" stroke-width="7"/>
+  <circle id="bring" r="30" fill="none" stroke="#b8913a" stroke-width="7" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90)"/>
+  <g id="bwrench"><path d="M-3 -16 h6 v22 h-6z" fill="#9a9a9a"/><path d="M-9 -22 a9 9 0 1 1 18 0 l-5 0 l0 5 l-8 0 l0 -5z" fill="#9a9a9a"/></g></g>
+</svg><div id="batbar"><b></b></div><div id="battxt">Instalando a bateria</div></div>
+<div id="ring"><svg viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(207,193,161,.18)" stroke-width="4"/><circle id="ringp" cx="32" cy="32" r="26" fill="none" stroke="#cfc1a1" stroke-width="4" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 32 32)"/></svg><div id="ringt"></div></div>
+<div id="talk"><div id="talkt"></div><div id="talkn"><kbd>E</kbd> continuar</div></div>
+<div id="relock">Clique na tela para voltar a mexer a câmera</div><div id="cross"></div>
+<canvas id="map"></canvas><div id="setbar"><div class="set"><label>Brilho <input type="range" class="gam" min="0.6" max="2.2" step="0.05"> <b class="gv"></b></label><label>Contraste <input type="range" class="con" min="0.8" max="1.6" step="0.05"> <b class="cv"></b></label><label class="nwl"><input type="checkbox" class="nowolf"> Modo teste: sem o lobisomem</label></div></div>
+<div class="lb" id="lbT"></div><div class="lb" id="lbB"></div><div id="cap"></div><div id="think"></div>
+<div id="note"><div class="paper"><h2 id="nt"></h2><div id="nb"></div><div class="nc" id="nc"></div></div></div><button id="skip">Pular intro</button><div id="black"></div>
+
+<div id="menu"><div class="box">
+<h1 id="mt">Uivo</h1>
+<p class="lead" id="ml">Seu carro morreu na estrada da serra. A cabana estava vazia. E algo lá fora já sentiu seu cheiro.</p>
+<div class="panel" id="pMain">
+<button id="go" class="mb primary">Entrar na floresta</button>
+<button id="restart" class="mb" hidden>Recomeçar do zero</button>
+<button class="mb" data-p="pHow">Como jogar</button>
+<button class="mb" data-p="pSet">Ajustes</button>
+<button class="mb" data-p="pCred">Créditos</button>
+</div>
+<div class="panel" id="pHow" hidden>
+<h3>Objetivo</h3>
+<p>Seu carro morreu. Descubra o que ele precisa para voltar a andar e o que mais impede sua fuga, procure nas construções e conserte tudo. Tentar dar partida e olhar debaixo do capô ajudam a entender o problema.</p>
+<h3>Defesa</h3>
+<p>Uma espingarda e <b>balas de prata</b> podem afastá-lo. Cada bala é um tiro; um acerto o espanta, quatro o derrubam.</p>
+<h3>Ele te caça</h3>
+<p>A <b>lanterna</b> te deixa ver, mas ele te vê de muito mais longe. <b>Correr</b> faz barulho. Use fones: o som diz de onde ele vem.</p>
+<p><b>Medindo distância:</b> as balizas da estrada ficam a 10 m uma da outra, e a placa de lombada avisa a lombada 10 m à frente. Andando, ele ouve seus passos a uns 10 m (uma baliza); agachado, a uns 4 m; correndo, a quase 30 m (três balizas).</p>
+<h3>Esconder-se</h3>
+<p>Toda construção tem onde se esconder: armário, confessionário, feno ou mato nas ruínas. Com a porta e as janelas fechadas, ele não te vê nem te ouve andando lá dentro. Se ele te perder, vai conferir os esconderijos por perto, um por um. No armário, quando ele parar na frente, segure <b>S</b> para recuar da porta e, quando ele se abaixar para olhar, <b>Espaço</b> para prender a respiração. O ar acaba, então não prenda cedo demais. Não adianta se esconder com ele te vendo, ele pode fingir que foi embora, e aprende se você repetir sempre o mesmo tipo de esconderijo. Portas e janelas fecham; ele arromba a porta em três pancadas.</p>
+<h3>Rotas de fuga</h3>
+<p>Várias construções têm <b>porta dos fundos ou lateral</b>. Olhando para uma <b>janela aberta</b>, aperte Espaço (ou PULAR) para atravessar: você passa, ele não, e precisa dar a volta.</p>
+<h3>Distrair e explorar</h3>
+<p>Pegue <b>pedras</b> e jogue longe: ele vai atrás do barulho. Leia os <b>bilhetes</b> nas construções; eles contam o que aconteceu aqui e onde procurar.</p>
+<h3>Vida</h3>
+<p>Você tem três corações; cada golpe tira um. Pegue <b>curativos</b> (caixinhas brancas com cruz vermelha) e use quando estiver ferido; cada um recupera um coração. Sem eles, a vida volta devagar quando ele para de te perseguir.</p>
+<h3>Controles</h3>
+<div class="keys">
+<kbd>W A S D</kbd><span>andar</span><kbd>Mouse</kbd><span>olhar</span><kbd>Shift</kbd><span>correr</span><kbd>Espaço</kbd><span>pular · escondido: prender a respiração</span>
+<kbd>C</kbd><span>agachar</span><kbd>E</kbd><span>pegar, portas, janelas, armário (segure para abastecer, instalar, escorar e cortar)</span><kbd>F</kbd><span>lanterna</span><kbd>Rodinha / 1–3</kbd><span>trocar item na mão (3 espaços)</span><kbd>R</kbd><span>trocar a pilha da lanterna</span><kbd>Q</kbd><span>largar item no chão</span><kbd>Tab / I</kbd><span>abrir a mochila</span><kbd>Clique</kbd><span>usar o item (atirar, jogar pedra, curar, lanterna)</span>
+<kbd>G</kbd><span>jogar pedra</span><kbd>H</kbd><span>usar curativo</span><kbd>M</kbd><span>mapa</span><kbd>[ ]</kbd><span>brilho</span><kbd>Esc</kbd><span>pausar</span></div>
+<button class="mb back">← Voltar</button>
+</div>
+<div class="panel" id="pCred" hidden>
+<h3>Uivo</h3><p>Jogo feito com three.js. O lobisomem, as construções, as texturas e o restante dos sons são gerados no próprio jogo.</p>
+<h3>Móveis 3D</h3><ul class="cred"><li><a href="https://kenney.nl/assets/furniture-kit">Furniture Kit</a> — Kenney <span>CC0</span></li></ul>
+<h3>Sons (Freesound)</h3><ul class="cred"><li><a href="https://freesound.org/people/alexzavesa/sounds/853723/">Dog Bark 9</a> — AleXZavesa <span>CC BY 4.0</span></li><li><a href="https://freesound.org/people/El-bee/sounds/318888/">Footsteps on wooden floor</a> — Arto Koivisto <span>CC BY 4.0</span></li><li><a href="https://freesound.org/people/artninja/sounds/878575/">creature_or_zombie_footstep_03</a> — Artninja <span>CC BY 4.0</span></li><li><a href="https://freesound.org/people/DCSFX/sounds/366137/">Monster Breathing</a> — DCSFX <span>CC BY-NC 3.0</span></li><li><a href="https://freesound.org/people/theshaggyfreak/sounds/316949/">Hold Breath</a> — theshaggyfreak <span>CC BY-NC 4.0</span></li><li><a href="https://freesound.org/people/qubodup/sounds/819556/">Ignition Failure and Cricket Noise</a> — qubodup <span>CC0</span></li><li><a href="https://freesound.org/people/nachtmahrTV/sounds/556692/">Car Engine interior</a> — NachtmahrTV <span>CC0</span></li><li><a href="https://freesound.org/people/gecop/sounds/522118/">funnel filling jerry-can</a> — gecop <span>CC0</span></li><li><a href="https://freesound.org/people/pagancow/sounds/15419/">dorm door opening</a> — pagancow <span>CC0</span></li><li><a href="https://freesound.org/people/Xenonn/sounds/128301/">Layered Gunshot 9</a> — Xenonn <span>CC0</span></li><li><a href="https://freesound.org/people/designerschoice/sounds/811529/">WOODBrk Branch, Snaps, Crackles</a> — Nicholas Judy (designerschoice) <span>CC BY 4.0</span></li><li><a href="https://freesound.org/people/esperri/sounds/118965/">Dog Sniffing</a> — esperri <span>CC0</span></li></ul>
+<p class="lic">Licenças: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> · <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+<button class="mb back">← Voltar</button>
+</div>
+<div class="panel" id="pSet" hidden>
+<div class="set"><label>Brilho <input type="range" class="gam" min="0.6" max="2.2" step="0.05"> <b class="gv"></b></label><label>Contraste <input type="range" class="con" min="0.8" max="1.6" step="0.05"> <b class="cv"></b></label><label class="nwl"><input type="checkbox" class="nowolf"> Modo teste: sem o lobisomem</label></div>
+<button class="mb back">← Voltar</button>
+</div>
+<div class="tiny" id="mtiny">Use fones de ouvido.</div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<!-- A ORDEM IMPORTA: os arquivos dividem o mesmo escopo global, e cada um usa o que os anteriores criaram. -->
+<script src="js/core/utils.js"></script>
+<script src="js/core/renderer.js"></script>
+<script src="js/core/sky.js"></script>
+<script src="js/core/lights.js"></script>
+<script src="js/core/textures.js"></script>
+<script src="js/world/terrain.js"></script>
+<script src="js/items/shotgun.js"></script>
+<script src="js/buildings/building.js"></script>
+<script src="js/buildings/details.js"></script>
+<script src="js/buildings/closet.js"></script>
+<script src="js/buildings/placement.js"></script>
+<script src="js/buildings/cabin.js"></script>
+<script src="js/buildings/barn.js"></script>
+<script src="js/buildings/chapel.js"></script>
+<script src="js/buildings/ruins.js"></script>
+<script src="js/buildings/shed.js"></script>
+<script src="js/buildings/hunter-cabin.js"></script>
+<script src="js/buildings/watchtower.js"></script>
+<script src="js/buildings/barn-loft.js"></script>
+<script src="js/world/road.js"></script>
+<script src="js/world/car.js"></script>
+<script src="js/buildings/doorsteps.js"></script>
+<script src="js/world/mountains.js"></script>
+<script src="js/ui/film-grain.js"></script>
+<script src="js/world/trails.js"></script>
+<script src="js/world/scenery.js"></script>
+<script src="js/world/mist.js"></script>
+<script src="js/world/creek.js"></script>
+<script src="js/world/camp.js"></script>
+<script src="js/world/cornfield.js"></script>
+<script src="js/world/roadside.js"></script>
+<script src="js/items/bear-spray.js"></script>
+<script src="js/audio/ambience.js"></script>
+<script src="js/world/trees.js"></script>
+<script src="js/world/bushes.js"></script>
+<script src="js/systems/collision.js"></script>
+<script src="js/world/furniture.js"></script>
+<script src="js/systems/navigation.js"></script>
+<script src="js/items/car-battery.js"></script>
+<script src="js/items/pickups.js"></script>
+<script src="js/items/containers.js"></script>
+<script src="js/items/quest-items.js"></script>
+<script src="js/items/loot.js"></script>
+<script src="js/items/notes.js"></script>
+<script src="js/werewolf/model.js"></script>
+<script src="js/werewolf/posture.js"></script>
+<script src="js/audio/sounds.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/ui/dialogue.js"></script>
+<script src="js/ui/hud.js"></script>
+<script src="js/player/keyboard.js"></script>
+<script src="js/ui/settings.js"></script>
+<script src="js/ui/map.js"></script>
+<script src="js/ui/note-reader.js"></script>
+<script src="js/player/throw-rock.js"></script>
+<script src="js/player/movement.js"></script>
+<script src="js/player/take-item.js"></script>
+<script src="js/player/health.js"></script>
+<script src="js/player/interaction.js"></script>
+<script src="js/player/mouse.js"></script>
+<script src="js/player/hotbar.js"></script>
+<script src="js/ui/backpack.js"></script>
+<script src="js/ui/pause.js"></script>
+<script src="js/ui/menu.js"></script>
+<script src="js/game/car-repair.js"></script>
+<script src="js/game/escape.js"></script>
+<script src="js/game/intro.js"></script>
+<script src="js/player/drop-item.js"></script>
+<script src="js/game/restart.js"></script>
+<script src="js/werewolf/patrol.js"></script>
+<script src="js/werewolf/search.js"></script>
+<script src="js/player/shoot.js"></script>
+<script src="js/game/death.js"></script>
+<script src="js/world/finish-materials.js"></script>
+<script src="js/world/lamps.js"></script>
+<script src="js/game/night-clock.js"></script>
+<script src="js/game/update.js"></script>
+<script src="js/systems/merge.js"></script>
+<script src="js/systems/culling.js"></script>
+<script src="js/systems/shadows.js"></script>
+<script src="js/systems/draw.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

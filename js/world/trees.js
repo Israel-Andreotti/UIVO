@@ -1,0 +1,48 @@
+/* trees */
+const trees=[],grid=new Map(),CELL=6;
+const key=(cx,cz)=>cx+','+cz;
+function addTree(t){trees.push(t);const k=key(Math.floor(t.x/CELL),Math.floor(t.z/CELL));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}
+function near(x,z){const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL),out=[];for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){const a=grid.get(key(cx+i,cz+j));if(a)out.push(...a)}return out}
+{const t=TOWER.tankC,k=key(Math.floor(t.x/CELL),Math.floor(t.z/CELL));if(!grid.has(k))grid.set(k,[]);grid.get(k).push(t)}
+
+/* items placed before trees so trees avoid them */
+const spots=[];
+function freeSpot(minR,maxR){
+  for(let n=0;n<400;n++){const a=rand(0,Math.PI*2),r=rand(minR,maxR),x=Math.cos(a)*r,z=Math.sin(a)*r;
+    if(!nearBuild(x,z,4)&&spots.every(s=>Math.hypot(s.x-x,s.z-z)>12))return{x,z}}
+  return{x:rand(-28,28),z:rand(-28,28)};
+}
+const bulletSpots=[];/* balas agora ficam guardadas em armários e gavetas (ver CONTÊINERES) */
+const battSpots=[{x:RUIN.x-.5,z:RUIN.z+.5},{x:SHED.x+.6,z:SHED.z-.6},{x:HUNT.x-.5,z:HUNT.z-2}];spots.push(...battSpots);for(let i=0;i<1;i++){const s=freeSpot(12,38);spots.push(s);battSpots.push(s)}
+
+{
+let tries=0;
+while(trees.length<330&&tries<20000){tries++;
+  const a=rand(0,Math.PI*2),r=Math.sqrt(Math.random())*70,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(nearBuild(x,z,3.5)||Math.abs(z-ROADZ)<4.5||Math.hypot(x-CARX,z-ROADZ)<7||doorZone(x,z,.5))continue;
+  if(Math.hypot(x,z)<5)continue;
+  if(spots.some(s=>Math.hypot(s.x-x,s.z-z)<2.5))continue;
+  if(near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<2.2))continue;
+  addTree({x,z,r:rand(.22,.45),h:rand(7,14),dead:Math.random()<.18});
+}
+const trunkG=new THREE.CylinderGeometry(.7,1,1,6);trunkG.translate(0,.5,0);
+const coneG=new THREE.ConeGeometry(1,1,7);coneG.translate(0,.5,0);
+const trunks=new THREE.InstancedMesh(trunkG,new THREE.MeshLambertMaterial({color:0x2a2018,map:TEX.bark}),trees.length);
+const live=trees.filter(t=>!t.dead);
+const cones=new THREE.InstancedMesh(coneG,new THREE.MeshLambertMaterial({color:0x11221a,map:TEX.needles}),live.length*3);
+const m=new THREE.Matrix4(),q=new THREE.Quaternion(),s=new THREE.Vector3(),p=new THREE.Vector3();
+trees.forEach((t,i)=>{q.setFromAxisAngle(new THREE.Vector3(Math.random()-.5,0,Math.random()-.5).normalize(),rand(0,.06));
+  m.compose(p.set(t.x,groundY(t.x,t.z)-.2,t.z),q,s.set(t.r*1.4,t.h,t.r*1.4));trunks.setMatrixAt(i,m)});
+let c=0;live.forEach(t=>{for(let k=0;k<3;k++){const w=(3.2-k*.8)*rand(.85,1.15),y=t.h*(.3+k*.2);
+  q.setFromAxisAngle(new THREE.Vector3(0,1,0),rand(0,6));m.compose(p.set(t.x,groundY(t.x,t.z)+y,t.z),q,s.set(w,t.h*.45,w));cones.setMatrixAt(c++,m)}});
+scene.add(trunks,cones);
+/* rocks */
+const rockG=new THREE.DodecahedronGeometry(1,0),rockM=new THREE.MeshLambertMaterial({color:0x34363a,map:TEX.stone});
+const rocks=new THREE.InstancedMesh(rockG,rockM,90);
+for(let i=0;i<90;i++){let a,r,x,z,sc,tries=0;do{a=rand(0,6.28);r=rand(8,48);x=Math.cos(a)*r;z=Math.sin(a)*r;sc=rand(.3,1.1);tries++}while((Math.abs(z-ROADZ)<4.5||nearBuild(x,z,1.5)||Math.hypot(x-CARX,z-ROADZ)<6||Math.hypot(x-BRIDGE.x,z-BRIDGE.z)<6||doorZone(x,z,sc)||near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<(t.r||.3)+sc*1.35+.15))&&tries<200);
+  q.setFromEuler(new THREE.Euler(rand(0,3),rand(0,3),rand(0,3)));m.compose(p.set(x,groundY(x,z),z),q,s.set(sc*1.3,sc*.7,sc));rocks.setMatrixAt(i,m);
+  /* pedras grandes também têm colisão (para o jogador e para o lobisomem) */
+  if(sc>.4){const k=key(Math.floor(x/CELL),Math.floor(z/CELL)),tp=groundY(x,z)+sc*.62;if(!grid.has(k))grid.set(k,[]);grid.get(k).push({x,z,r:sc*1.05,rock:1,top:tp});
+    const a=sc*.75;PLATS.push({x0:x-a,x1:x+a,z0:z-a,z1:z+a,y:tp})}}
+scene.add(rocks);
+}

@@ -1,0 +1,4 @@
+#note{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.62);z-index:9;padding:20px}
+#note .paper{width:min(460px,90vw);background:radial-gradient(ellipse at 30% 20%,#e6dcc4,transparent 60%),radial-gradient(ellipse at 80% 90%,#b8a886,transparent 55%),#d8cdb2;color:#2a1e14;padding:26px 30px 18px;font:500 22px/1.4 Caveat,cursive;transform:rotate(-1.3deg);box-shadow:0 10px 40px #000;white-space:pre-line}
+#note h2{font:700 27px/1.1 Caveat,cursive;margin:0 0 10px;color:#4a1a10}
+#note .nc{font:13px Inter,sans-serif;color:#6a5a44;margin-top:14px;text-align:right}

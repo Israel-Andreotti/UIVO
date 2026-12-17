@@ -1,0 +1,70 @@
+/* ===== Estética inspirada em Darkwood: tinta seca, osso, ferrugem e sangue velho; serifa antiga e máquina de escrever ===== */
+:root{--bone:#cfc1a1;--bone2:#a3957a;--dim:#6d6250;--blood:#7a160f;--blood2:#b4402c;--amber:#b8913a;--edge:#3d2f20;--edge2:#5a4630;
+  --panel:rgba(15,12,9,.88);--grit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .24 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--fell:'IM Fell English',Georgia,'Times New Roman',serif;--fellsc:'IM Fell English SC','IM Fell English',Georgia,serif;--type:'Special Elite','Courier New',monospace}
+html,body{font-family:var(--fell);color:var(--bone)}
+.dwp{background:var(--grit),var(--panel);border:1px solid var(--edge);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 28px rgba(0,0,0,.75),0 8px 26px rgba(0,0,0,.55)}
+/* missão */
+#hud{text-shadow:0 1px 2px #000}
+#hud .mc{background:var(--grit),linear-gradient(100deg,rgba(15,12,9,.9),rgba(15,12,9,.55));border-radius:1px;border:1px solid var(--edge);border-left:3px solid var(--blood);box-shadow:inset 0 0 24px rgba(0,0,0,.7),0 6px 20px rgba(0,0,0,.45)}
+#hud .mh{font:15px/1 var(--fellsc);letter-spacing:3px;color:var(--blood2)}#hud .mh svg path{fill:var(--blood2)}
+#hud .mt{font:20px/1.15 var(--fell);color:var(--bone);letter-spacing:.2px}
+#obj .mr{font:16px/1.2 var(--fell);color:#c4b694}
+#obj .mr .bx{border-radius:0;border-color:var(--bone2);font-family:var(--type)}
+#obj .mr.done{color:#7d8a6c}#obj .mr.done .bx{border-color:#6f7f5c;background:rgba(111,127,92,.2);color:#a8b890}
+#obj .mr.unk{color:var(--dim)}#obj .hint{font:italic 13.5px var(--fell);color:var(--dim)}
+#obj .mr .rt{font:13px var(--type);color:var(--amber)}#obj .pip{border-radius:0;border-color:rgba(207,193,161,.25)}#obj .pip.f{background:var(--amber);border-color:var(--amber)}
+#hud .mch span{font:12px/1 var(--type);letter-spacing:.3px;color:var(--bone);background:rgba(122,22,15,.22);border:1px solid rgba(160,42,28,.5);border-radius:0;padding:4px 7px}
+#hud .mc.go{border-left-color:#6f7f5c}#hud .mc.go .mt{color:#b8c8a0}
+/* relógio */
+#clock{font:23px/1 var(--type);color:var(--bone);letter-spacing:2px;text-shadow:0 0 6px rgba(0,0,0,.9)}#clock.late{color:var(--blood2)}#clock.dawn{color:#c8a070}
+/* barra de itens */
+.slot{border-radius:1px;background:var(--grit),rgba(14,11,8,.85);border:1px solid var(--edge);box-shadow:inset 0 0 14px rgba(0,0,0,.85)}
+.slot.sel{border-color:var(--blood2);box-shadow:inset 0 0 14px rgba(0,0,0,.85),0 0 0 1px var(--blood),0 0 12px rgba(160,42,28,.35)}
+.slot .k{font:11px var(--type);color:var(--bone2)}.slot .n{font:15px var(--type);color:var(--bone)}
+#inv .slot.empty{border-style:dashed;border-color:var(--edge2)}
+#sLight.on{border-color:var(--amber)}
+/* vida, fôlego, barulho */
+#bars{font:14px var(--fellsc);letter-spacing:1px;color:var(--bone2)}
+.bar{border-radius:0;background:rgba(0,0,0,.55);box-shadow:inset 0 0 0 1px rgba(207,193,161,.12)}.bar i{border-radius:0}
+#st i{background:var(--bone)}
+#nzl.heard{color:#d0503a}
+/* ação, dicas, falas, avisos */
+#act{border-radius:1px;background:var(--grit),rgba(12,10,7,.85);border:1px solid var(--edge2);font:17px var(--fell);color:var(--bone);box-shadow:inset 0 0 14px rgba(0,0,0,.8)}
+#act kbd{font:13px var(--type);color:#1a120b;background:var(--bone);border-radius:1px;padding:2px 7px;box-shadow:0 2px 0 #5a4a34}
+#tip{font:italic 17px var(--fell);color:var(--bone)}
+#think{font:italic 21px/1.35 var(--fell);color:#dccdab;text-shadow:0 2px 6px #000,0 0 2px #000}
+#msg{font-family:var(--fellsc);letter-spacing:4px;color:var(--blood2);text-shadow:0 0 18px #000,0 2px 0 #000}
+#cap{font:italic 20px var(--fell);color:var(--bone)}
+#hidebox{font:15px var(--fell);color:var(--bone)}
+#relock,#fuelui,#skip{border-radius:1px!important;background:var(--grit),rgba(14,11,8,.88)!important;border:1px solid var(--edge2)!important;font-family:var(--fell)!important;color:var(--bone)!important}
+#fueltxt{font:15px var(--type)!important;color:var(--bone)}
+/* menu */
+#menu h1{font-family:var(--fellsc);font-weight:400;letter-spacing:6px;color:var(--blood);text-shadow:0 0 30px rgba(0,0,0,.9),0 3px 0 #000,0 0 2px #2a0503;font-size:clamp(70px,13vw,124px)}
+#menu .lead{font:italic 17px/1.5 var(--fell);color:var(--bone2)}
+.mb{font:21px var(--fell);color:var(--bone);border-radius:0}
+.mb:hover,.mb:focus-visible{background:rgba(122,22,15,.18);border-left-color:var(--blood2);color:#efe2c4}
+.mb.primary{background:var(--grit),linear-gradient(180deg,#7e1a12,#5c0f0a);border:1px solid #2a0705;border-radius:1px;color:#efe2c4;letter-spacing:.5px;box-shadow:inset 0 0 18px rgba(0,0,0,.55)}
+.mb.primary:hover,.mb.primary:focus-visible{background:var(--grit),linear-gradient(180deg,#962419,#6c140d)}
+.mb.back{font-size:17px;color:var(--bone2)}
+#pHow,#pCred{font:15px/1.5 var(--fell);color:var(--bone2)}#pHow h3,#pCred h3{font:17px var(--fellsc);letter-spacing:1.5px;color:var(--bone)}#pHow b{color:var(--bone)}
+.keys kbd{font:12px var(--type);color:var(--bone);background:#17120d;border:1px solid var(--edge2);border-radius:1px}
+.set{font-family:var(--fell);color:var(--bone2)}.set input{accent-color:var(--blood2)}
+#menu .tiny{font:italic 13px var(--fell);color:var(--dim)}
+#setbar{border-radius:1px;background:var(--grit),rgba(14,11,8,.88);border:1px solid var(--edge)}
+/* mochila */
+#bag{font-family:var(--fell);color:var(--bone)}
+#bag .bw{border-radius:1px;background:var(--grit),linear-gradient(180deg,#17120d,#0e0b08);border:1px solid var(--edge2);box-shadow:inset 0 0 0 4px #0b0806,inset 0 0 0 5px var(--edge),inset 0 0 60px rgba(0,0,0,.8),0 20px 60px rgba(0,0,0,.75)}
+#bag .bh b{font:36px var(--fellsc);letter-spacing:3px;color:var(--bone)}#bag .bh .cap{font:14px var(--type);color:var(--bone2)}
+#bag .bh,#bag .bf,#bag .bhelp{border-color:var(--edge)}
+#bag h4{font:14px var(--fellsc);letter-spacing:2px;color:var(--blood2);text-transform:none}
+.bc{border-radius:0;background:rgba(0,0,0,.35);border-color:var(--edge);box-shadow:inset 0 0 14px rgba(0,0,0,.8)}
+.bc:not(.empty):hover{border-color:var(--edge2)}.bc.sel{border-color:var(--blood2);background:rgba(122,22,15,.15);box-shadow:inset 0 0 14px rgba(0,0,0,.8),0 0 0 1px var(--blood) inset}
+.bc .q,.bc .sn{font-family:var(--type)}.bc .eq{font:10px var(--type);color:var(--amber)}
+.bd{border-color:var(--edge)}.bd h3{font:24px var(--fell);color:var(--bone)}.bd p{font:16px/1.45 var(--fell);color:var(--bone2)}.bd .meta{font:13px var(--type);color:var(--amber)}
+.bd .acts button{font:16px var(--fell);color:var(--bone);background:#1d1510;border:1px solid var(--edge2);border-radius:0}.bd .acts button:hover{background:#2c1d14;border-color:var(--blood2)}
+#bag .bhelp{font:14px var(--fell);color:var(--bone2)}
+#bag .bhelp kbd,#bag .acts kbd{font:11px var(--type);color:var(--bone);background:#1a130d;border:1px solid var(--edge2);border-bottom-width:3px;border-radius:1px}
+.bst{font:14px var(--fell);color:var(--bone2)}#bobj div{font:15px var(--fell)}#bobj .ok{color:#8fa078}#bobj .no{color:#c08a6a}
+#bnotes button{font:15px var(--fell);color:var(--bone);border-bottom-color:var(--edge)}#bnotes .none,#bkey .none{font:italic 14px var(--fell);color:var(--dim)}
+/* bilhetes */
+#note .nc{font:italic 14px var(--fell)}

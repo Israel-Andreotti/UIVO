@@ -2,7 +2,7 @@
 const CAR=new THREE.Group();
 const carLamp=new THREE.SpotLight(0xfff2d8,3,48,.48,.45,1.2);
 {
-const paint=new THREE.MeshPhongMaterial({color:0x4a1414,specular:0x3a2a2a,shininess:38}),glassM=new THREE.MeshPhongMaterial({color:0x06080c,specular:0x556070,shininess:90}),
+const paint=new THREE.MeshPhongMaterial({color:0x4a1414,specular:0x3a2a2a,shininess:38}),glassM=new THREE.MeshLambertMaterial({color:0x06080c}),
       tire=new THREE.MeshLambertMaterial({color:0x0b0b0b}),dash=new THREE.MeshLambertMaterial({color:0x111111});
 const mk=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);CAR.add(m);return m};
 /* carroceria: perfil lateral de sedã extrudado, com caixas de roda recortadas */
@@ -119,30 +119,47 @@ for(const z of[-.835,.835]){const g=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.
 /* exterior: mirrors, grille, bumpers, door seams */
 for(const s of[-1,1]){const mr=mk2(.16,.11,.1,paint,.72,1.1,s*.97);mk2(.005,.08,.07,glow(0x1a2230),.645,1.1,s*.97);mk2(.06,.04,.12,paint,.78,1.06,s*.9)}
 /* grade, para-choques cromados, frisos e maçanetas */
-mk2(.05,.2,1.0,dk,2.24,.66,0);for(let i=0;i<5;i++)mk2(.03,.012,.98,chrome,2.27,.58+i*.04,0);
-for(const x of[-2.27,2.28]){const b=mk2(.14,.16,1.86,chrome,x,.42,0);b.scale.y=1}
-for(const x of[-2.27,2.28])for(const s of[-1,1]){const c=mk2(.3,.16,.14,chrome,x-Math.sign(x)*.1,.42,s*.86);c.rotation.y=s*Math.sign(x)*.5}
+mk2(.04,.2,1.0,dk,2.19,.66,0);for(let i=0;i<5;i++)mk2(.02,.012,.98,chrome,2.21,.58+i*.04,0);
+for(const x of[-2.2,2.21]){const b=mk2(.1,.12,1.7,chrome,x,.42,0);b.scale.y=1}
+for(const x of[-2.2,2.21])for(const s of[-1,1]){const c=mk2(.2,.12,.08,chrome,x-Math.sign(x)*.08,.42,s*.82);c.rotation.y=s*Math.sign(x)*.35}
 for(const s of[-1,1]){mk2(3.1,.03,.01,chrome,-.05,.8,s*.915);for(const x of[-.62,.9])mk2(.012,.58,.006,dk,x,.72,s*.912);
   for(const x of[.55,-.95])mk2(.16,.035,.03,chrome,x,.9,s*.925);mk2(3.0,.12,.04,dk,-.05,.42,s*.89)}
 /* placa traseira e tampa do tanque */
-mk2(.01,.13,.4,new THREE.MeshLambertMaterial({color:0xc8c4b8}),-2.29,.6,0);
+mk2(.01,.13,.4,new THREE.MeshLambertMaterial({color:0xc8c4b8}),-2.215,.6,0);
 }
 
 /* rodas: pneu com banda arredondada, aro de aço e calota; caixa de roda escura por dentro */
 const tg2=new THREE.TorusGeometry(.27,.1,10,22),rimG=new THREE.CylinderGeometry(.21,.21,.2,18),capG=new THREE.CylinderGeometry(.1,.12,.03,14),
   rimM=new THREE.MeshPhongMaterial({color:0x8a8e92,specular:0x999999,shininess:50}),wellM=new THREE.MeshLambertMaterial({color:0x050505,side:THREE.BackSide});
-for(const x of[-1.35,1.35])for(const z of[-.82,.82]){const t=new THREE.Mesh(tg2,tire);t.position.set(x,.37,z);CAR.add(t);
+for(const x of[-1.35,1.35])for(const z of[-.82,.82]){const t=new THREE.Mesh(tg2,tire);t.position.set(x,.37,z);t.userData.noCast=1;CAR.add(t);
   const r=new THREE.Mesh(rimG,rimM);r.rotation.x=Math.PI/2;r.position.set(x,.37,z);CAR.add(r);const c=new THREE.Mesh(capG,rimM);c.rotation.x=Math.PI/2;c.position.set(x,.37,z+Math.sign(z)*.11);CAR.add(c);
   for(let i=0;i<5;i++){const a=i/5*6.28,n=mk(.03,.03,.02,tire,x+Math.cos(a)*.07,.37+Math.sin(a)*.07,z+Math.sign(z)*.13)}
   const well=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.16,16,1,true,0,Math.PI),wellM);well.rotation.set(Math.PI/2,0,Math.PI/2);well.position.set(x,.36,z*.93);well.userData.noShadow=1;CAR.add(well)}
 /* faróis redondos com aro cromado e lanternas traseiras */
-const hl=new THREE.MeshBasicMaterial({color:0xfff4d8}),tl=new THREE.MeshBasicMaterial({color:0x8a0a0a});
-for(const z of[-.62,.62]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.04,18),hl);h.rotation.z=Math.PI/2;h.position.set(2.235,.74,z);CAR.add(h);
-  const ri=new THREE.Mesh(new THREE.TorusGeometry(.115,.018,6,18),new THREE.MeshPhongMaterial({color:0x9a9ea2,shininess:60}));ri.rotation.y=Math.PI/2;ri.position.set(2.25,.74,z);CAR.add(ri);
-  mk(.04,.06,.16,new THREE.MeshBasicMaterial({color:0xb06010}),2.22,.56,z*1.08);
-  mk(.05,.2,.34,tl,-2.24,.78,z);mk(.051,.05,.34,new THREE.MeshBasicMaterial({color:0xddd8cc}),-2.245,.7,z)}
+const hl=CAR.userData.hl=new THREE.MeshBasicMaterial({color:0xfff4d8}),tl=new THREE.MeshBasicMaterial({color:0x8a0a0a});
+for(const z of[-.62,.62]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.04,18),hl);h.rotation.z=Math.PI/2;h.position.set(2.21,.74,z);/* embutido na frente */CAR.add(h);
+  const ri=new THREE.Mesh(new THREE.TorusGeometry(.115,.018,6,18),new THREE.MeshPhongMaterial({color:0x9a9ea2,shininess:60}));ri.rotation.y=Math.PI/2;ri.position.set(2.218,.74,z);CAR.add(ri);
+  mk(.03,.06,.16,new THREE.MeshBasicMaterial({color:0xb06010}),2.19,.56,z*1.04);
+  mk(.03,.2,.34,tl,-2.205,.78,z);mk(.031,.05,.34,new THREE.MeshBasicMaterial({color:0xddd8cc}),-2.207,.67,z)}
 carLamp.position.set(2.32,.75,0);CAR.add(carLamp);carLamp.castShadow=true;carLamp.shadow.mapSize.set(512,512);carLamp.shadow.camera.near=.3;carLamp.shadow.camera.far=48;carLamp.shadow.bias=-.001;
 const tgt=new THREE.Object3D();tgt.position.set(25,-.5,0);CAR.add(tgt);carLamp.target=tgt;
 }
 CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);scene.add(CAR);
-solid(CARX,ROADZ,4.6,1.95,true);
+solid(CARX,ROADZ,4.6,1.95,true);SOLIDS[SOLIDS.length-1].rt=groundY(CARX,ROADZ)+1.45;
+/* poste de luz em cima do carro: com a bateria morta os faróis apagam, e a única luz da estrada é esse poste de sódio
+   que o carro parou embaixo. A luz é um holofote fixo apontado para baixo; a sombra dele só é refeita quando algo muda */
+const STREETLAMP=new THREE.SpotLight(0xffb070,2,24,.82,.55,1.25);
+{const sx=CARX+.9,sz=ROADZ+3.7,g=groundY(sx,sz),pole=new THREE.Group();pole.position.set(sx,g,sz);scene.add(pole);
+ const metal=new THREE.MeshLambertMaterial({color:0x3a3c3e}),glow=new THREE.MeshBasicMaterial({color:0xffc98a});
+ const m=(geo,mat,x,y,z)=>{const o=new THREE.Mesh(geo,mat);o.position.set(x,y,z);pole.add(o);return o};
+ m(new THREE.CylinderGeometry(.11,.15,7.6,8),MAT.dwood,0,3.8,0);m(new THREE.BoxGeometry(1.6,.12,.12),MAT.dwood,0,7.05,0);
+ for(const s of[-.65,0,.65])m(new THREE.CylinderGeometry(.05,.05,.14,6),MAT.white,s,7.17,0);
+ /* braço de metal saindo do poste por cima da estrada, com a luminária curvada na ponta */
+ const arm=m(new THREE.CylinderGeometry(.045,.045,3.4,6),metal,0,6.35,-1.6);arm.rotation.x=Math.PI/2-.12;
+ m(new THREE.CylinderGeometry(.035,.035,.9,6),metal,0,5.95,-.25).rotation.x=.9;
+ const head=m(new THREE.BoxGeometry(.42,.16,.85),metal,0,6.52,-3.35);head.rotation.x=-.1;
+ m(new THREE.BoxGeometry(.32,.03,.62),glow,0,6.43,-3.35).rotation.x=-.1;
+ solid(sx,sz,.3,.3,false);CLEAR.push({x:sx,z:sz,hw:.6,hd:.6});
+ pole.updateMatrixWorld(true);const lp=new THREE.Vector3(0,6.35,-3.35).applyMatrix4(pole.matrixWorld);
+ STREETLAMP.position.copy(lp);STREETLAMP.target.position.set(lp.x+.4,lp.y-7,lp.z+.6);scene.add(STREETLAMP,STREETLAMP.target);
+ STREETLAMP.castShadow=true;STREETLAMP.shadow.mapSize.set(512,512);STREETLAMP.shadow.camera.near=.3;STREETLAMP.shadow.camera.far=30;STREETLAMP.shadow.bias=-.001;STREETLAMP.userData.base=STREETLAMP.intensity}

@@ -78,11 +78,11 @@ function updateIntro(dt){
 /* começo calmo: o lobisomem começa longe e passa ~40 s sem conseguir te notar, só rondando lá longe */
 /* começo calmo: o lobisomem nem está por perto. Passa um tempo longe do mapa (só um uivo distante avisando) e depois chega pela borda */
 function wolfFar(away){Object.assign(Wo,{away:away===undefined?75:away,awayHalf:false,huntCue:true,x:400,z:400,y:undefined,state:'wander',grace:99,leaveT:0,path:null,circle:null,climb:false,rush:false,dashT:0,siege:null,target:{x:400,z:400}});W.root.visible=false}
-function wolfArrive(){let best=null,bd=0;for(let i=0;i<40;i++){const a=rand(0,6.28),r=rand(40,48),x=Math.cos(a)*r,z=Math.sin(a)*r;if(inB(x,z)>=0)continue;const d=Math.hypot(x-P.x,z-P.z);if(d>bd){bd=d;best={x,z}}}
+function wolfArrive(){let best=null,bd=0;for(let i=0;i<40;i++){const a=rand(0,6.28),r=rand(MAPR-16,MAPR-8),x=Math.cos(a)*r,z=Math.sin(a)*r;if(inB(x,z)>=0)continue;const d=Math.hypot(x-P.x,z-P.z);if(d>bd){bd=d;best={x,z}}}
   Object.assign(Wo,{away:0,x:best.x,z:best.z,y:undefined,state:'wander',grace:8,leaveT:10,path:null,dashCd:rand(20,35),target:randPoint(true)});
   W.root.position.set(Wo.x,groundY(Wo.x,Wo.z),Wo.z);W.root.visible=true}
 function endIntro(){
-  introDone=true;stopEngine();if(ignSrc){try{ignSrc.stop()}catch(e){}ignSrc=null}carLamp.intensity=1.6;
+  introDone=true;stopEngine();if(ignSrc){try{ignSrc.stop()}catch(e){}ignSrc=null}carLamp.intensity=0;CAR.userData.hl.color.set(0x2a2620);
   CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);
   W.root.visible=true;Wo.phase=0;W.body.position.y=1.45;W.torso.rotation.x=.45;wolfPoseReset();
   W.root.position.set(Wo.x,groundY(Wo.x,Wo.z),Wo.z);

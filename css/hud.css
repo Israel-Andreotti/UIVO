@@ -67,9 +67,9 @@
 #hearts.hit .heart{animation:hh .4s}
 @keyframes hh{50%{transform:scale(1.25)}}
 #inv .slot.empty{opacity:.35;border-style:dashed}
-#clock{font:600 20px/1 ui-monospace,Menlo,Consolas,monospace;color:#d8d0c0;letter-spacing:1px;text-shadow:0 1px 3px #000;margin-bottom:-12px}#clock.late{color:#e0594a;animation:lowb 1.6s infinite}#clock.dawn{color:#e8b878}
-#tr{position:fixed;right:16px;top:14px;display:none;flex-direction:column;align-items:center;gap:22px;pointer-events:none}
-#mini{width:150px;height:150px;border-radius:50%;border:2px solid rgba(230,220,200,.35);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.6);background:#0b120d}
+#clock{font:600 20px/1 ui-monospace,Menlo,Consolas,monospace;color:#d8d0c0;letter-spacing:1px;text-shadow:0 1px 3px #000;margin-bottom:0}#aclk{width:76px;height:76px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}#clock.late{color:#e0594a;animation:lowb 1.6s infinite}#clock.dawn{color:#e8b878}
+#tr{position:fixed;right:16px;top:14px;display:none;flex-direction:column;align-items:center;gap:30px;pointer-events:none}
+#mini{display:none;/* mapinha do canto tirado: só o mapa do M */width:150px;height:150px;border-radius:50%;border:2px solid rgba(230,220,200,.35);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.6);background:#0b120d}
 #inv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:8px;pointer-events:none;align-items:flex-end}
 .slot{position:relative;width:58px;height:58px;border-radius:8px;background:rgba(10,10,12,.62);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:opacity .3s,border-color .3s}
 .slot svg{width:38px;height:38px}
@@ -87,3 +87,12 @@
 @keyframes lowb{50%{border-color:#d8443a}}
 #act{position:fixed;left:50%;bottom:25vh;transform:translateX(-50%);display:none;align-items:center;gap:10px;padding:8px 16px;border-radius:22px;background:rgba(8,8,10,.6);border:1px solid rgba(255,255,255,.15);color:#eee;font:15px Inter,sans-serif;pointer-events:none;white-space:nowrap}
 #act kbd{font:700 13px Inter,sans-serif;color:#111;background:#e8e2d6;border-radius:5px;padding:2px 8px}
+/* QTE da respiração no armário */
+#qte{position:fixed;left:50%;bottom:17%;transform:translateX(-50%);width:min(440px,82vw);text-align:center;display:none;pointer-events:none;z-index:30;
+  font-family:'Special Elite',monospace;color:#d8cdb4;text-shadow:0 1px 3px #000}
+#qte .qt{font-size:15px;letter-spacing:.08em;margin-bottom:9px}
+#qte .qbar{position:relative;height:14px;border:1px solid #7a6a4e;background:rgba(20,14,10,.78)}
+#qte .qzone{position:absolute;top:0;bottom:0;left:32.5%;width:35%}
+#qte .qneedle{position:absolute;top:-6px;width:3px;height:24px;margin-left:-1px;background:#efe2bd;box-shadow:0 0 6px #000;left:50%}
+#qte .qk{font-size:12px;margin-top:9px;opacity:.9}
+#qte .qk b{border:1px solid #7a6a4e;padding:0 5px;font-weight:normal}

@@ -1,5 +1,5 @@
 /* 7. torre de vigia */
-const TOWER={x:-4,z:-24.5};
+const TOWER={x:-22*WS/2,z:-42*WS/2};
 /* caixa d'água: quatro pernas abertas com contraventamento em X, cano central, tanque redondo com telhado cônico,
    passarela com guarda-corpo e uma escada de marinheiro vertical para subir */
 {

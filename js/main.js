@@ -29,6 +29,7 @@ function frame(){
   /* pancada na porta do armário: as folhas tremem */
   for(const c of CLOSETS)if(c.rattle>0){c.rattle=Math.max(0,c.rattle-dt);const a=Math.abs(Math.sin(c.rattle*34))*c.rattle*.16;c.leaves[0].rotation.y=a;c.leaves[1].rotation.y=-a}
   for(const d of DOORS.concat(WINS)){d.ang+=((d.open?1:0)-d.ang)*Math.min(1,dt*7);for(const v of d.pv)v.p.rotation.y=v.openA*d.ang}
+  itemGlow();
   for(const c of CONTS){const tg=c.open?1:0;if(c.t!==tg){c.t=clamp(c.t+(tg?1:-1)*dt*2.6,0,1);const e=c.t*c.t*(3-2*c.t);
     for(const q of c.parts){if(q.ax==='z')q.o.position.z=q.to*e;else q.o.rotation[q.ax]=q.to*e}}}
   /* o som da gasolina só existe enquanto abastece: terminou, parou, pausou, curou, fugiu... ele para junto */

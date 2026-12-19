@@ -1,20 +1,20 @@
 /* road */
 {
-const L=150,g=new THREE.PlaneGeometry(L,5.4,150,1);g.rotateX(-Math.PI/2);
+const L=2*MAPR+16,g=new THREE.PlaneGeometry(L,5.4,150,1);g.rotateX(-Math.PI/2);
 const pp=g.attributes.position;for(let i=0;i<pp.count;i++)pp.setY(i,groundY(pp.getX(i),ROADZ+pp.getZ(i))+.04);
 g.computeVertexNormals();
 const road=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x26262a,map:TEX.asphalt}));road.position.z=ROADZ;scene.add(road);
 const lineM=new THREE.MeshLambertMaterial({color:0x9a9070}),edgeM=new THREE.MeshLambertMaterial({color:0x6a6a66});
 const dashG=new THREE.BoxGeometry(2,.02,.14),edgeG=new THREE.BoxGeometry(3.05,.02,.1);
-const dash=new THREE.InstancedMesh(dashG,lineM,38),edge=new THREE.InstancedMesh(edgeG,edgeM,100);
+const dash=new THREE.InstancedMesh(dashG,lineM,Math.ceil(L/4)+1),edge=new THREE.InstancedMesh(edgeG,edgeM,Math.ceil(L/3)*2+4);
 const m=new THREE.Matrix4();let n=0,e=0;
-for(let x=-L/2+2;x<L/2;x+=4){m.makeTranslation(x,groundY(x,ROADZ)+.06,ROADZ);if(n<38)dash.setMatrixAt(n++,m)}
-for(let x=-L/2+1.5;x<L/2&&e<98;x+=3){for(const s of[-1,1]){m.makeTranslation(x,groundY(x,ROADZ+s*2.45)+.06,ROADZ+s*2.45);edge.setMatrixAt(e++,m)}}
+for(let x=-L/2+2;x<L/2;x+=4){m.makeTranslation(x,groundY(x,ROADZ)+.06,ROADZ);dash.setMatrixAt(n++,m)}
+for(let x=-L/2+1.5;x<L/2;x+=3){for(const s of[-1,1]){m.makeTranslation(x,groundY(x,ROADZ+s*2.45)+.06,ROADZ+s*2.45);edge.setMatrixAt(e++,m)}}
 dash.count=n;edge.count=e;scene.add(dash,edge);
 const postG=new THREE.BoxGeometry(.12,.9,.12),postM=new THREE.MeshLambertMaterial({color:0x8a8478}),refM=new THREE.MeshBasicMaterial({color:0x7a1a10});
 /* balizas a cada 10 m nos dois lados da estrada: régua para medir distância (ele ouve seus passos andando mais ou menos de uma baliza à outra) */
-const posts=new THREE.InstancedMesh(postG,postM,40),refl=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,.12,.13),refM,40);let k=0;
-for(let x=-70;x<=70&&k<38;x+=10){if(Math.abs(x-24)<2)continue;for(const s of[-1,1]){const z=ROADZ+s*3.1;m.makeTranslation(x,groundY(x,z)+.45,z);posts.setMatrixAt(k,m);m.makeTranslation(x,groundY(x,z)+.78,z);refl.setMatrixAt(k,m);k++}}
+const NP=Math.ceil(MAPR/10)*4+4,posts=new THREE.InstancedMesh(postG,postM,NP),refl=new THREE.InstancedMesh(new THREE.BoxGeometry(.13,.12,.13),refM,NP);let k=0;
+for(let x=-Math.floor(MAPR/10)*10;x<=MAPR&&k<NP-2;x+=10){if(Math.abs(x-24*WS)<2)continue;for(const s of[-1,1]){const z=ROADZ+s*3.1;m.makeTranslation(x,groundY(x,z)+.45,z);posts.setMatrixAt(k,m);m.makeTranslation(x,groundY(x,z)+.78,z);refl.setMatrixAt(k,m);k++}}
 posts.count=refl.count=k;scene.add(posts,refl);
 /* placa "LOMBADA 10 m" e a lombada 10 m depois */
 {const SX=CARX+4,BX=SX+10,SZ=ROADZ-3.3,gs=groundY(SX,SZ);

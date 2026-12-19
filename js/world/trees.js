@@ -13,12 +13,12 @@ function freeSpot(minR,maxR){
   return{x:rand(-28,28),z:rand(-28,28)};
 }
 const bulletSpots=[];/* balas agora ficam guardadas em armários e gavetas (ver CONTÊINERES) */
-const battSpots=[{x:RUIN.x-.5,z:RUIN.z+.5},{x:SHED.x+.6,z:SHED.z-.6},{x:HUNT.x-.5,z:HUNT.z-2}];spots.push(...battSpots);for(let i=0;i<1;i++){const s=freeSpot(12,38);spots.push(s);battSpots.push(s)}
+const battSpots=[IPB(RUIN,-.5,.5),IPB(SHED,.6,-.6),IPB(HUNT,-.5,-2)];spots.push(...battSpots);for(let i=0;i<1;i++){const s=freeSpot(12*WS,38*WS);spots.push(s);battSpots.push(s)}
 
 {
 let tries=0;
-while(trees.length<330&&tries<20000){tries++;
-  const a=rand(0,Math.PI*2),r=Math.sqrt(Math.random())*70,x=Math.cos(a)*r,z=Math.sin(a)*r;
+while(trees.length<Math.round(330*WS*WS*.65)&&tries<60000){tries++;
+  const a=rand(0,Math.PI*2),r=Math.sqrt(Math.random())*70*WS,x=Math.cos(a)*r,z=Math.sin(a)*r;
   if(nearBuild(x,z,3.5)||Math.abs(z-ROADZ)<4.5||Math.hypot(x-CARX,z-ROADZ)<7||doorZone(x,z,.5))continue;
   if(Math.hypot(x,z)<5)continue;
   if(spots.some(s=>Math.hypot(s.x-x,s.z-z)<2.5))continue;
@@ -38,8 +38,8 @@ let c=0;live.forEach(t=>{for(let k=0;k<3;k++){const w=(3.2-k*.8)*rand(.85,1.15),
 scene.add(trunks,cones);
 /* rocks */
 const rockG=new THREE.DodecahedronGeometry(1,0),rockM=new THREE.MeshLambertMaterial({color:0x34363a,map:TEX.stone});
-const rocks=new THREE.InstancedMesh(rockG,rockM,90);
-for(let i=0;i<90;i++){let a,r,x,z,sc,tries=0;do{a=rand(0,6.28);r=rand(8,48);x=Math.cos(a)*r;z=Math.sin(a)*r;sc=rand(.3,1.1);tries++}while((Math.abs(z-ROADZ)<4.5||nearBuild(x,z,1.5)||Math.hypot(x-CARX,z-ROADZ)<6||Math.hypot(x-BRIDGE.x,z-BRIDGE.z)<6||doorZone(x,z,sc)||near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<(t.r||.3)+sc*1.35+.15))&&tries<200);
+const NROCK=Math.round(90*WS*WS*.6),rocks=new THREE.InstancedMesh(rockG,rockM,NROCK);
+for(let i=0;i<NROCK;i++){let a,r,x,z,sc,tries=0;do{a=rand(0,6.28);r=rand(8,48)*WS;x=Math.cos(a)*r;z=Math.sin(a)*r;sc=rand(.3,1.1);tries++}while((Math.abs(z-ROADZ)<4.5||nearBuild(x,z,1.5)||Math.hypot(x-CARX,z-ROADZ)<6||Math.hypot(x-BRIDGE.x,z-BRIDGE.z)<6||doorZone(x,z,sc)||near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<(t.r||.3)+sc*1.35+.15))&&tries<200);
   q.setFromEuler(new THREE.Euler(rand(0,3),rand(0,3),rand(0,3)));m.compose(p.set(x,groundY(x,z),z),q,s.set(sc*1.3,sc*.7,sc));rocks.setMatrixAt(i,m);
   /* pedras grandes também têm colisão (para o jogador e para o lobisomem) */
   if(sc>.4){const k=key(Math.floor(x/CELL),Math.floor(z/CELL)),tp=groundY(x,z)+sc*.62;if(!grid.has(k))grid.set(k,[]);grid.get(k).push({x,z,r:sc*1.05,rock:1,top:tp});

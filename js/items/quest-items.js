@@ -16,10 +16,10 @@ const LOCKER=(()=>{const w=HUNT.wings&&HUNT.wings[0];let c=null;
   const ax=makeAxe();c.g.add(ax);ax.position.set(0,.95,0);ax.rotation.set(0,0,Math.PI/2.2);c.g.updateMatrixWorld(true);const wp=new THREE.Vector3();ax.getWorldPosition(wp);
   const p={g:ax,type:'axe',x:wp.x,z:wp.z,fy:c.base,hy:wp.y-c.base,cont:c,fixed:1};pickups.push(p);c.item=p;return c})();
 /* árvore caída atravessada na estrada, a leste do carro (o caminho da fuga) */
-const TREEX={x:24,z:ROADZ,cleared:false};
-{const g=new THREE.Group(),y=groundY(24,ROADZ);g.position.set(24,y,ROADZ);g.rotation.y=.25;scene.add(g);TREEX.g=g;
+const TREEX={x:24*WS,z:ROADZ,cleared:false};
+{const g=new THREE.Group(),y=groundY((TREEX.x),ROADZ);g.position.set((TREEX.x),y,ROADZ);g.rotation.y=.25;scene.add(g);TREEX.g=g;
  const tr=new THREE.Mesh(new THREE.CylinderGeometry(.38,.5,11,10),logM);tr.rotation.x=Math.PI/2;tr.position.y=.45;g.add(tr);
  for(let i=0;i<9;i++){const br=new THREE.Mesh(new THREE.CylinderGeometry(.05,.1,rand(1.2,2.4),6),logM);br.position.set(rand(-.3,.3),.6+rand(0,.5),rand(-4.5,4.5));br.rotation.set(rand(-1,1),rand(0,3),rand(-1.2,1.2));g.add(br)}
  const nd=new THREE.MeshLambertMaterial({color:0x11221a,map:TEX.needles});for(let i=0;i<5;i++){const c=new THREE.Mesh(new THREE.ConeGeometry(rand(1,1.6),rand(2,3),7),nd);c.position.set(rand(-.6,.6),.9,4.2+rand(-.6,1.6));c.rotation.set(Math.PI/2+rand(-.4,.4),0,rand(-.5,.5));g.add(c)}
- const stump=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.7,10),logM);stump.position.set(24.6,y+.35,ROADZ-6.4);scene.add(stump);
- TREEX.solids=[];for(let k=-5;k<=5;k+=.8){const x=24+Math.sin(.25)*k,z=ROADZ+Math.cos(.25)*k;const o={x,z,hx:.45,hz:.45,top:y+.85};SOLIDS.push(o);TREEX.solids.push(o)}}
+ const stump=new THREE.Mesh(new THREE.CylinderGeometry(.5,.6,.7,10),logM);stump.position.set((TREEX.x+0.6),y+.35,ROADZ-6.4);scene.add(stump);
+ TREEX.solids=[];for(let k=-5;k<=5;k+=.8){const x=(TREEX.x)+Math.sin(.25)*k,z=ROADZ+Math.cos(.25)*k;const o={x,z,hx:.45,hz:.45,top:y+.85};SOLIDS.push(o);TREEX.solids.push(o)}}

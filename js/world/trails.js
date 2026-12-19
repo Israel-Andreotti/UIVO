@@ -5,7 +5,8 @@ const dirtTex=(()=>{const c=document.createElement('canvas');c.width=64;c.height
   for(let k=0;k<6;k++){x.strokeStyle='rgba(38,28,20,.35)';x.lineWidth=2;const u=rand(16,48);x.beginPath();x.moveTo(u,0);x.lineTo(u+rand(-4,4),256);x.stroke()}
   const t=new THREE.CanvasTexture(c);t.wrapT=THREE.RepeatWrapping;return t})();
 const dirtM=new THREE.MeshLambertMaterial({map:dirtTex,side:THREE.DoubleSide,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
-function trail(pts,wd){const n=pts.length,pos=new Float32Array(n*2*3),uv=new Float32Array(n*2*2),idx=[];let len=0;
+const TRAILPTS=[];
+function trail(pts,wd){TRAILPTS.push(pts);const n=pts.length,pos=new Float32Array(n*2*3),uv=new Float32Array(n*2*2),idx=[];let len=0;
   for(let i=0;i<n;i++){const a=pts[Math.max(0,i-1)],b=pts[Math.min(n-1,i+1)];let dx=b.x-a.x,dz=b.z-a.z;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;
     if(i)len+=Math.hypot(pts[i].x-pts[i-1].x,pts[i].z-pts[i-1].z);const w=wd*(.85+.3*Math.sin(i*.7+pts[0].x))/2;
     for(let s=0;s<2;s++){const sg=s?1:-1,x=pts[i].x-dz*w*sg,z=pts[i].z+dx*w*sg;pos.set([x,groundY(x,z)+.035,z],(i*2+s)*3);uv.set([s,len/3],(i*2+s)*2)}
@@ -20,7 +21,7 @@ function routeTo(sx,sz,ex,ez,avoid){
   return null}
 {
  const side=z=>Math.sign(z-ROADZ)||1;
- for(const B of BUILDS){const sx=B.door.x,sz=B===CAB?B.fz-2.2:B.fz+B.out*.9,ez=ROADZ+side(sz)*2.75,ex=clamp(sx+rand(-2.5,2.5),-40,40);
+ for(const B of BUILDS){const sx=B.door.x,sz=B===CAB?B.fz-2.2:B.fz+B.out*.9,ez=ROADZ+side(sz)*2.75,ex=clamp(sx+rand(-2.5,2.5),-(MAPR-16),MAPR-16);
    const p=routeTo(sx,sz,ex,ez,B);if(p)trail(p,B===BARN?2.2:1.35)}
  const t=routeTo(TOWER.x+4.1,TOWER.z,TOWER.x+5,ROADZ+side(TOWER.z)*2.75,null);if(t)trail(t,1.1);
  /* trilha entre a sua cabana e o galpão */

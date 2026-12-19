@@ -1,6 +1,6 @@
 /* ground */
 {
-const g=new THREE.PlaneGeometry(260,260,200,200);g.rotateX(-Math.PI/2);
+const g=new THREE.PlaneGeometry(2*(MAPR+40),2*(MAPR+40),220,220);g.rotateX(-Math.PI/2);
 const p=g.attributes.position,cols=[];
 for(let i=0;i<p.count;i++){
   const x=p.getX(i),z=p.getZ(i);
@@ -18,5 +18,5 @@ function rawGround(x,z){const r=Math.sin(x*.08)*Math.cos(z*.07)*.6+Math.sin(x*.3
   const R=Math.hypot(x,z),e=R-(MAPR-5);if(e>0){const a=Math.atan2(z,x),wob=1+.45*Math.sin(a*5+1.3)+.3*Math.sin(a*11+.4)+.15*Math.sin(x*.3+z*.27);
     h+=Math.min(26,e*e*.09*wob+e*.25)*(k*.7+.3)}
   return h}
-function groundY(x,z){const g=rawGround(x,z);if(z<23||z>40)return g;const c=creekNear(x,z);if(c.d>=CRW)return g;const t=1-c.d/CRW;return g-1.05*t*t*(3-2*t)}
+function groundY(x,z){const g=rawGround(x,z);if(z<23*WS||z>40*WS+3)return g;const c=creekNear(x,z);if(c.d>=CRW)return g;const t=1-c.d/CRW;return g-1.05*t*t*(3-2*t)}
 const inCreek=(x,z)=>creekNear(x,z).d<1.35&&Math.hypot(x,z)<CREEKR-2;

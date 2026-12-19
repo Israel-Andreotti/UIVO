@@ -16,7 +16,7 @@ html,body{font-family:var(--fell);color:var(--bone)}
 #hud .mch span{font:12px/1 var(--type);letter-spacing:.3px;color:var(--bone);background:rgba(122,22,15,.22);border:1px solid rgba(160,42,28,.5);border-radius:0;padding:4px 7px}
 #hud .mc.go{border-left-color:#6f7f5c}#hud .mc.go .mt{color:#b8c8a0}
 /* relógio */
-#clock{font:23px/1 var(--type);color:var(--bone);letter-spacing:2px;text-shadow:0 0 6px rgba(0,0,0,.9)}#clock.late{color:var(--blood2)}#clock.dawn{color:#c8a070}
+#clock{font:23px/1 var(--type);color:var(--bone);letter-spacing:2px;text-shadow:0 0 6px rgba(0,0,0,.9)}#clock.late{color:var(--blood2)}#clock.late #aclk{animation:lowb 1.6s infinite}#clock.dawn{color:#c8a070}
 /* barra de itens */
 .slot{border-radius:1px;background:var(--grit),rgba(14,11,8,.85);border:1px solid var(--edge);box-shadow:inset 0 0 14px rgba(0,0,0,.85)}
 .slot.sel{border-color:var(--blood2);box-shadow:inset 0 0 14px rgba(0,0,0,.85),0 0 0 1px var(--blood),0 0 12px rgba(160,42,28,.35)}

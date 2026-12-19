@@ -9,5 +9,5 @@
  for(const k in MAT)MAT[k]=conv(MAT[k]);}
 {const skip=new Set();for(const o of[fpGun,fpCan,fpBottle])o.traverse(c=>skip.add(c));
  scene.traverse(c=>{if(!c.isMesh||skip.has(c))return;if(c.userData.noShadow){c.castShadow=false;c.receiveShadow=false;return}const m=c.material;if(m&&(m.isMeshBasicMaterial||m.isSpriteMaterial||m.transparent))return;c.receiveShadow=true;
-   if(c.isInstancedMesh){c.castShadow=true;return}if(!c.geometry.boundingSphere)c.geometry.computeBoundingSphere();const sc=c.getWorldScale(new THREE.Vector3());c.castShadow=c.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>.3});
+   if(c.isInstancedMesh){c.castShadow=true;return}if(!c.geometry.boundingSphere)c.geometry.computeBoundingSphere();const sc=c.getWorldScale(new THREE.Vector3());c.castShadow=!c.userData.noCast&&c.geometry.boundingSphere.radius*Math.max(sc.x,sc.y,sc.z)>.3});
  W.root.traverse(c=>{if(c.isMesh)c.castShadow=true});}

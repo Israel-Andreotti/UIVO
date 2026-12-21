@@ -82,19 +82,22 @@ function update(dt){
   updateRocks(dt);updateBoxes(dt,running);
   if(sealed(P.bi>=0?BUILDS[P.bi]:null))think('sealed','Porta e janelas fechadas. Aqui dentro ele não me vê.',3.2);
   /* items: press E */
-  fpGun.visible=P.gun&&!P.closet&&(P.sel||'gun')==='gun';{const sz=P.canP&&P.canP.size;fpCan.visible=P.can&&!P.closet&&sz!=='bottle';fpBottle.visible=P.can&&!P.closet&&sz==='bottle';fpCan.scale.setScalar(sz==='half'?.62:.8)}fpBat.visible=!!P.batCar&&!P.closet&&!(P.install>0&&P.install/3>.33);
+  fpGun.visible=P.gun&&!P.closet&&(P.sel||'gun')==='gun';
+  /* gasolina e bateria do carro não aparecem na mão: quem diz que você está carregando é o ícone na barra e o cartão de missão */
   let ringOn=false;
   if(P.heal>0){P.heal+=dt;ringOn=true;ringUI(Math.min(1,P.heal/1.8),'Fazendo o curativo');
     if(P.heal>=1.8){P.heal=0;P.meds--;P.hp=Math.min(100,P.hp+100/3);redA=0;say('+1 coração',1.2);burst('highpass',1500,.2,.3,0);think(P.hp>=100?'healfull':null,P.hp>=100?'Bem melhor.':'Ainda dói... mas dá pra andar.',2.4);setObj()}}
   
   const RFT=P.canP?1.2+(P.canP.amt||30)/35*2.2:2.8;
+  /* para de despejar quando o tanque enche: fEnd é a fração do recipiente que cabe no tanque (o resto fica nele) */
+  const fAmt=P.canP?P.canP.amt:30,fEnd=clamp((FUELNEED-P.fuel)/fAmt,.05,1);
   if(P.refuel>0&&!holdingE()){P.refuel=0;stopFuel();fuelUIHide();tip('Segure E para abastecer',1.6)}
-  if(P.refuel>0){P.refuel+=dt;ringOn=true;ringUI(Math.min(1,P.refuel/RFT),'Abastecendo',true);P.nSpike=Math.max(P.nSpike||0,.55);fpCan.rotation.z=.05+Math.min(1,P.refuel*2)*1.1;
+  if(P.refuel>0){P.refuel+=dt;ringOn=true;ringUI(Math.min(1,P.refuel/(RFT*fEnd)),'Abastecendo',true);P.nSpike=Math.max(P.nSpike||0,.55);
     Wo.gurT=(Wo.gurT||0)-dt;if(!fuelSrc&&Wo.gurT<=0){Wo.gurT=.32;burst('bandpass',rand(280,520),.12,.3,{x:CARX,y:.8,z:ROADZ,ref:3},3)}
     if(!Wo.heardFuel&&P.refuel>.8&&Wo.state!=='chase'&&Wo.state!=='flee'&&Wo.state!=='dead'&&Math.hypot(Wo.x-CARX,Wo.z-ROADZ)<22){Wo.heardFuel=true;Wo.state='investigate';Wo.target={x:CARX,z:ROADZ+2.5};Wo.search=0}
     fuelUI(Math.min(1,P.refuel/RFT));
-    if(P.refuel>=RFT){const amt=P.canP?P.canP.amt:30;P.refuel=0;stopFuel();P.can=false;P.canP=null;P.fuel=Math.min(FUELNEED,P.fuel+amt);P.pours=(P.pours||0)+1;P.lastAmt=amt;fpCan.rotation.z=.05;fuelUI(1,true);fuelUIHide(1600);thud(110,.4,{x:CARX,y:.8,z:ROADZ,ref:3},.1);
-      say(P.fuel>=FUELNEED?'Tanque cheio':P.batIn?'Tanque '+P.fuel+'%':'+ gasolina no tanque',1.6);think(null,P.fuel>=FUELNEED?'Cheio! Hora de ir embora daqui.':P.fuel>=70?'Falta pouco...':P.fuel>=40?'Uns quarenta, cinquenta por cento. Preciso de mais.':'Isso mal molhou o tanque. Preciso de mais.',3);
+    if(P.refuel>=RFT*fEnd){const amt=Math.round(fAmt*fEnd);P.refuel=0;stopFuel();P.can=false;P.canP=null;P.fuel=Math.min(FUELNEED,P.fuel+amt);P.pours=(P.pours||0)+1;P.lastAmt=amt;fuelUI(fEnd,true);fuelUIHide(1600);thud(110,.4,{x:CARX,y:.8,z:ROADZ,ref:3},.1);
+      say(P.fuel>=FUELNEED?'Tanque cheio':P.batIn?'Tanque '+P.fuel+'%':'+ gasolina no tanque',1.6);think(null,P.fuel>=FUELNEED?(fEnd<1?'Tanque cheio. Sobrou um pouco, mas não precisa mais.':'Cheio! Hora de ir embora daqui.'):P.fuel>=70?'Falta pouco...':P.fuel>=40?'Uns quarenta, cinquenta por cento. Preciso de mais.':'Isso mal molhou o tanque. Preciso de mais.',3);
       tip(P.fuel>=FUELNEED?(isTouch?'Toque em FUGIR perto do carro.':'Aperte E perto do carro para fugir.'):'Ainda falta gasolina.',3);setObj()}}
   if(P.prop>0&&!holdingE()){P.prop=0;tip('Segure E para escorar',1.6)}
   if(P.prop>0){const d=P.propD;P.prop+=dt;P.nSpike=Math.max(P.nSpike||0,.6);ringOn=true;ringUI(Math.min(1,P.prop/3.5),'Escorando a porta',true);

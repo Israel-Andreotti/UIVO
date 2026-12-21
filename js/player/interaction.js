@@ -69,7 +69,7 @@ function act(){
       setTimeout(()=>{if(!HOOD.open)return;if(!P.batIn){P.know.bat=true;talk('batseen',['A bateria tá estufada, vazando ácido...','Morreu de vez. Preciso arrumar outra.','Sozinho aqui na estrada não resolvo isso. Deve ter alguma casa ou galpão por perto... alguém aqui tinha carro.']);setObj()}else think('hoodok','Bateria nova no lugar. O motor parece inteiro.',2.6)},900);return}
     if(P.batCar&&!P.batIn){P.install=.001;P.crouch=false;CAR.updateMatrixWorld(true);P.instFrom=CAR.worldToLocal(fpBat.getWorldPosition(new THREE.Vector3()));return}
     HOOD.open=false;setTimeout(()=>thud(70,.55,{x:CARX+2,y:1,z:ROADZ,ref:4},.08),420);return}
-  if(n.kind==='fuel'){if(P.can){P.know.fuel=true;setObj();P.refuel=.001;P.crouch=false;Wo.heardFuel=false;tip('Abastecendo...',1);fuelSrc=playBuf('fuel',.5,{x:CARX-1.3,y:.8,z:ROADZ+.9,ref:3},1)}else tip(P.know.fuel?'Preciso de um galão de gasolina.':'A tampa do tanque.',2);return}
+  if(n.kind==='fuel'){if(P.can&&P.fuel>=FUELNEED){think(null,'O tanque já está cheio.',2);return}if(P.can){P.know.fuel=true;setObj();P.refuel=.001;P.crouch=false;Wo.heardFuel=false;tip('Abastecendo...',1);fuelSrc=playBuf('fuel',.5,{x:CARX-1.3,y:.8,z:ROADZ+.9,ref:3},1)}else tip(P.know.fuel?'Preciso de um galão de gasolina.':'A tampa do tanque.',2);return}
   if(n.kind==='car'&&P.batCar){tip('A bateria vai debaixo do capô.',2.2);return}
   if(n.kind==='car'&&P.can&&!escReady()){tip('O tanque fica atrás, do lado direito.',2.2);return}
   if(n.kind==='car'&&!escReady()){tryStart();return}

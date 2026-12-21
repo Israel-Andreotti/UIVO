@@ -4,7 +4,7 @@
 {
 const bg=new THREE.IcosahedronGeometry(1,1),bm=new THREE.MeshLambertMaterial({color:0x1a3322,map:TEX.needles});
 const barkM=new THREE.MeshLambertMaterial({color:0x3a2c20,map:TEX.bark,side:THREE.DoubleSide}),darkM=new THREE.MeshBasicMaterial({color:0x050403});
-const rustM=new THREE.MeshLambertMaterial({color:0x4a2f22}),glassM=new THREE.MeshLambertMaterial({color:0x0c1014,transparent:true,opacity:.75}),tyreM=new THREE.MeshLambertMaterial({color:0x111111});
+const rustM=new THREE.MeshLambertMaterial({color:0x4a2f22}),glassM=new THREE.MeshLambertMaterial({color:0x0c1014,transparent:true,opacity:.75});
 const HIDES=[];
 const okSpot=(x,z,r)=>Math.hypot(x,z)<MAPR-8&&!nearBuild(x,z,r+1.5)&&Math.abs(z-ROADZ)>3.6+r*.5&&creekNear(x,z).d>CRW+1.5&&Math.hypot(x-CARX,z-ROADZ)>10
   &&!near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<t.r+r+.4)&&!SOLIDS.some(o=>Math.abs(o.x-x)<o.hx+r&&Math.abs(o.z-z)<o.hz+r)

@@ -1,25 +1,3 @@
-/* minimapa circular: gira com o jogador (para cima = para onde você olha), raio de ~32 m */
-const MINI=$('mini'),mctx=MINI.getContext('2d');let miniT=0;
-function drawMini(){const x=mctx,S=300,R=32,k=S/2/R;x.save();x.clearRect(0,0,S,S);x.beginPath();x.arc(S/2,S/2,S/2,0,7);x.clip();
-  x.fillStyle='#0d1710';x.fillRect(0,0,S,S);x.translate(S/2,S/2);x.rotate(P.yaw);x.scale(k,k);x.translate(-P.x,-P.z);
-  x.fillStyle='#2b2b2e';x.fillRect(P.x-R-5,ROADZ-2.7,2*R+10,5.4);
-  x.strokeStyle='#26485a';x.lineWidth=2.4;x.lineCap='round';x.beginPath();CREEK.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();
-  x.fillStyle='#4a3c2c';for(const p of PATHPTS)if(Math.abs(p.x-P.x)<R+2&&Math.abs(p.z-P.z)<R+2)x.fillRect(p.x-.55,p.z-.55,1.1,1.1);
-  x.fillStyle='#3e4a22';x.fillRect(CORN.x0,CORN.z0,CORN.x1-CORN.x0,CORN.z1-CORN.z0);
-  for(const b of BUILDS){x.fillStyle=b===CAB?'#8a5a2a':'#6a5644';x.fillRect(b.lx,Math.min(b.fz,b.bz),b.w,b.d);for(const w of(b.wings||[]))x.fillRect(w.x-w.w/2,w.z-w.d/2,w.w,w.d)}
-  x.fillStyle='#6a5644';x.fillRect(TOWER.x-3.3,TOWER.z-3.3,6.6,6.6);
-  x.fillStyle='#b02a22';x.fillRect(CARX-2.2,ROADZ-1,4.4,2);
-  /* itens vistos antes da hora: G gasolina, B bateria, C chave (presos na borda quando estão longe) */
-  const marks=[];for(const p of P.spot||[]){if(p.taken)continue;const q=itemPos(p);marks.push({q,t:p.type})}
-  x.restore();
-  for(const m of marks){let dx=m.q.x-P.x,dz=m.q.z-P.z;const c=Math.cos(P.yaw),s=Math.sin(P.yaw);let rx=(dx*c-dz*s)*k,rz=(dx*s+dz*c)*k;
-    const L=Math.hypot(rx,rz),lim=S/2-16,far=L>lim;if(far){rx*=lim/L;rz*=lim/L}
-    const mx=S/2+rx,mz=S/2+rz;x.globalAlpha=far?.75:1;x.fillStyle=m.t==='can'?'#c8902a':m.t==='carbat'?'#4a8ac8':'#c8c040';x.beginPath();x.arc(mx,mz,11,0,7);x.fill();
-    x.fillStyle='#120c08';x.font='700 14px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(m.t==='can'?'G':m.t==='carbat'?'B':'C',mx,mz+1);x.globalAlpha=1}
-  x.fillStyle='#f2efe6';x.beginPath();x.moveTo(S/2,S/2-13);x.lineTo(S/2+8,S/2+9);x.lineTo(S/2,S/2+4);x.lineTo(S/2-8,S/2+9);x.closePath();x.fill();
-  x.strokeStyle='rgba(230,220,200,.25)';x.lineWidth=2;x.beginPath();x.arc(S/2,S/2,S/2-2,0,7);x.stroke();
-  /* N na borda indicando o norte */
-  const na=P.yaw-Math.PI/2;x.fillStyle='#e8c860';x.font='bold 22px Inter,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('N',S/2+Math.cos(na)*(S/2-18),S/2+Math.sin(na)*(S/2-18))}
 /* MAPA DE PAPEL: um pedaço de papel velho, desenhado à mão com tinta. O papel e o desenho do terreno
    são feitos uma vez e guardados; a cada quadro só entram a sua posição e os itens marcados. */
 let paperC=null,paperS=0;

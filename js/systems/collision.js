@@ -33,10 +33,3 @@ function los(ax,az,bx,bz){
     for(const t of near(x,z))if(Math.hypot(t.x-x,t.z-z)<t.r+.12)return false}
   return true;
 }
-function navTarget(tx,tz){
-  const wi=inB(Wo.x,Wo.z),ti=inB(tx,tz);
-  if(wi===ti)return{x:tx,z:tz};
-  const B=BUILDS[wi>=0?wi:ti],D=B.door;
-  if(Math.abs(Wo.x-D.x)<.6&&Math.abs(Wo.z-B.fz)<1.1)return wi>=0?{x:D.x,z:B.fz+B.out*2.2}:{x:D.x,z:B.fz-B.out*2.2};
-  return wi>=0?{x:D.x,z:D.zIn,dr:B.dr}:{x:D.x,z:D.zOut,dr:B.dr};
-}

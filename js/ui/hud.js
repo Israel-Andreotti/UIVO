@@ -74,4 +74,3 @@ function setObj(){
   
   
 }
-function relPan(x,z){const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz)||1;return(dx/d)*Math.cos(P.yaw)+(dz/d)*(-Math.sin(P.yaw))}

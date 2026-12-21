@@ -15,13 +15,11 @@
 #obj .mr.unk{color:#857a6c;font-style:italic}#obj .mr.unk .bx{border-style:dashed;color:#857a6c}
 #obj .mr .rt{margin-left:auto;display:flex;gap:3px;align-items:center;font-size:12px;color:#c8a868}
 #obj .fbar{display:inline-block;width:56px;height:7px;margin-right:6px;background:rgba(255,255,255,.1);border:1px solid rgba(207,193,161,.25);vertical-align:middle}#obj .fbar b{display:block;height:100%;background:#b8913a}
-#obj .pip{width:9px;height:9px;border-radius:2px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18)}#obj .pip.f{background:#e8c040;border-color:#e8c040}
 #obj .mr.new{animation:mnew 2.4s ease-out}@keyframes mnew{0%{transform:translateX(-8px);opacity:0;color:#fff}15%{transform:none;opacity:1;text-shadow:0 0 10px #e8b060}100%{text-shadow:none}}
 #obj .hint{font-size:11.5px;color:#7d7262;margin:-2px 0 0 23px;font-style:italic}
 #hud .mch{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}#hud .mch:empty{display:none}
 #hud .mch span{font:600 10.5px/1 Inter,sans-serif;letter-spacing:.5px;color:#e8dcc4;background:rgba(200,168,104,.16);border:1px solid rgba(200,168,104,.4);border-radius:10px;padding:4px 8px}
 #hud .mc.go{border-left-color:#7fa070}#hud .mc.go .mt{color:#bfe0a8}
-#hud .mclk{margin-left:auto;color:#8a7e6e;letter-spacing:1px}
 .bar{height:6px;background:rgba(255,255,255,.12);border-radius:3px;margin:3px 0 8px;overflow:hidden}
 .bar i{display:block;height:100%;width:100%;border-radius:3px}
 #st i{background:#c9c2b2}
@@ -69,7 +67,6 @@
 #inv .slot.empty{opacity:.35;border-style:dashed}
 #clock{font:600 20px/1 ui-monospace,Menlo,Consolas,monospace;color:#d8d0c0;letter-spacing:1px;text-shadow:0 1px 3px #000;margin-bottom:0}#aclk{width:76px;height:76px;display:block;filter:drop-shadow(0 2px 6px rgba(0,0,0,.8))}#clock.late{color:#e0594a;animation:lowb 1.6s infinite}#clock.dawn{color:#e8b878}
 #tr{position:fixed;right:16px;top:14px;display:none;flex-direction:column;align-items:center;gap:30px;pointer-events:none}
-#mini{display:none;/* mapinha do canto tirado: só o mapa do M */width:150px;height:150px;border-radius:50%;border:2px solid rgba(230,220,200,.35);box-shadow:0 0 0 4px rgba(0,0,0,.35),0 4px 14px rgba(0,0,0,.6);background:#0b120d}
 #inv{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:none;gap:8px;pointer-events:none;align-items:flex-end}
 .slot{position:relative;width:58px;height:58px;border-radius:8px;background:rgba(10,10,12,.62);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;transition:opacity .3s,border-color .3s}
 .slot svg{width:38px;height:38px}

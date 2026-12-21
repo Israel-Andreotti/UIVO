@@ -1,5 +1,5 @@
 /* ---------- AUDIO ---------- */
-/* arquivos usados no jogo, já cortados e comprimidos a partir dos originais em assets/sons.
+/* arquivos usados no jogo, já cortados e comprimidos a partir dos originais do Freesound (ver créditos no menu).
    Sem arquivo (ou se ele não carregar), o som é sintetizado. O uivo não tem gravação: para usar uma, adicione howl:'howl.mp3' */
 const SFXDIR='assets/sfx/',SFXFILES={bark:'bark.mp3',ign:'ignition.mp3',dopen:'door_open.mp3',dclose:'door_close.mp3',engine:'engine.mp3',fuel:'fuel.mp3',wood:'wood.mp3',wstep:'wstep.mp3',
   sniff:'sniff.mp3',gun:'gun.mp3',breath:'breath.mp3',growl:'growl.mp3',scream:'scream.mp3',branch:'branch.mp3',ambient:'ambient.mp3'};

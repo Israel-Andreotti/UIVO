@@ -2,7 +2,6 @@
    perto da última pista e confere um por um: chega, fareja de frente e só então se abaixa para olhar lá dentro.
    Se for o seu, é preciso recuar da porta (S) e prender a respiração (Espaço) enquanto ele olha.
    Wo.hunt={list,i,ph,t,T,fake,know}   fases (ph): go (andando até lá), front (farejando de pé), peek (olhando lá dentro) */
-const HIDEK={closet:'armário',bush:'moita',corn:'milharal'};
 /* onde o jogador está escondido agora (ou null) */
 function hidePlace(){if(!P.hidden)return null;if(P.closet)return{kind:'closet',ref:P.cl};
   const b=bushes.find(b=>Math.hypot(b.x-P.x,b.z-P.z)<1.35);return b?{kind:'bush',ref:b}:{kind:'corn',ref:null}}

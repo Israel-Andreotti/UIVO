@@ -11,7 +11,6 @@ function floorAt(x,z,feet){let g=groundAt(x,z);
     if(p.ramp){const c=p.ramp==='x'?x:z;y=lerp(p.ya,p.yb,clamp((c-p.a)/(p.b-p.a),0,1))}
     if(y<=feet+.55&&y>g)g=y}
   return g}
-const inCab=(x,z)=>inB(x,z)>=0;
 const mark=()=>({c:scene.children.length,s:SOLIDS.length,cl:CLOSETS.length,h:HAY.length,o:OCC.length,w:WINS.length,d:DOORS.length,g:NAVGAPS.length});
 function relocate(m,B,nx,nz,flip){
   const ox=B.x,oz=B.z,dx=nx-ox,dz=nz-oz,nb=baseAt(nx,nz,B.w,B.d),dy=nb-B.base;

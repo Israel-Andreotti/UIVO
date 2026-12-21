@@ -38,7 +38,7 @@ const furn=(m,x,z,rot,s,y,solidF)=>FURN.push({m,x,z,rot:rot||0,s:s||2.1,y,solid:
  f('cardboardBoxClosed',3.3,-58.3,.3,2.1,b);f('cardboardBoxOpen',3.4,-57.6,1.2,2.1,b);
 }
 {const b=SHED.base;{let q=IPB(SHED,-1.4,-1.0);furn('cardboardBoxClosed',q.x,q.z,.2,2.1,b);q=IPB(SHED,-1.5,-.2);furn('cardboardBoxOpen',q.x,q.z,1,2.1,b)}}
-const MODELS={},MODELDIR='assets/models/';
+const MODELS={};
 function prepMat(o){o.traverse(c=>{if(c.isMesh){const col=(c.material.color||new THREE.Color(1,1,1)).clone(),gr=(col.r+col.g+col.b)/3;
   col.lerp(new THREE.Color(gr,gr,gr),.3).multiplyScalar(.6);c.material=new THREE.MeshLambertMaterial({color:col})}})}
 /* deixa um corredor livre na frente do armário do machado: mesa e cadeira que caírem na frente dele são empurradas para o lado
@@ -66,7 +66,7 @@ function placeFurniture(){
 /* chamada em main.js: só pode rodar depois que todos os arquivos carregaram (usa buildNav e outros definidos mais adiante) */
 function loadFurniture(){if(!THREE.GLTFLoader)return;const L=new THREE.GLTFLoader(),names=[...new Set(FURN.map(f=>f.m))];let left=names.length;
   const done=()=>{if(--left===0)placeFurniture()};
-  /* no site publicado os .glb vão empacotados em assets/models.json (base64); sem ele, carrega cada .glb da pasta */
+  /* os .glb vão empacotados em assets/models.json (base64); sem ele, o jogo segue sem os móveis */
   const parse=(n,b64)=>{const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);L.parse(u.buffer,'',g=>{MODELS[n]=g.scene;done()},done)};
   fetch('assets/models.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(pack=>{for(const n of names)pack[n]?parse(n,pack[n]):done()})
-    .catch(()=>{for(const n of names)L.load(MODELDIR+n+'.glb',g=>{MODELS[n]=g.scene;done()},undefined,done)})}
+    .catch(()=>placeFurniture())}

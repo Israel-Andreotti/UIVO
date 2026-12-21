@@ -1,9 +1,3 @@
-const GUNITEM={gun:true};
-function nearestItem(){
-  if(P.closet)return null;
-  let best=null,bd=1.9;for(const p of pickups){if(p.taken)continue;const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p}}
-  return best;
-}
 const itemName=it=>it.gun?'a espingarda':(it.type==='bullet'?'a bala de prata':it.type==='can'?'o galão de gasolina':it.type==='rock'?'as pedras':it.type==='med'?'o curativo':it.type==='spray'?'o spray de urso':it.type==='carbat'?'a bateria do carro':it.type==='key'?'a chave':it.type==='axe'?'o machado':it.type==='note'?'o bilhete':'a pilha');
 /* ITENS ANTES DA HORA: gasolina, bateria do carro e chave só podem ser pegos depois que o personagem descobre que precisa deles.
    Antes disso ele só repara neles, e o lugar fica marcado no mapa (M); quando descobrir a necessidade, ele lembra onde viu. */

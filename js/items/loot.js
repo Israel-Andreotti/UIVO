@@ -16,7 +16,7 @@ function shuffleItems(){
   const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
   for(const p of pickups)if(p.type==='can'){const r=FUELSZ[p.size||'full'].amt;p.amt=Math.round(rand(r[0],r[1]))}
   const isBig=p=>p.type==='carbat'||(p.type==='can'&&p.size!=='bottle');
-  const BIG=['can','carbat'],items=sh(pickups.filter(p=>!p.fixed&&['bullet','med','spray','key','batt','can','carbat'].includes(p.type))).sort((a,b)=>isBig(b)-isBig(a));
+  const items=sh(pickups.filter(p=>!p.fixed&&['bullet','med','spray','key','batt','can','carbat'].includes(p.type))).sort((a,b)=>isBig(b)-isBig(a));
   /* o armário do machado fica sempre fora do sorteio, mesmo destrancado: ao recomeçar, a chave poderia cair dentro dele e ficar presa */
   const open=CONTS.filter(c=>c!==LOCKER),free=sh([...open]);for(const c of open)c.item=null;
   /* itens de missão vão longe do carro (onde o jogador começa): bateria e chave sempre entre os móveis mais distantes,

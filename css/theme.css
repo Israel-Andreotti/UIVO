@@ -2,7 +2,6 @@
 :root{--bone:#cfc1a1;--bone2:#a3957a;--dim:#6d6250;--blood:#7a160f;--blood2:#b4402c;--amber:#b8913a;--edge:#3d2f20;--edge2:#5a4630;
   --panel:rgba(15,12,9,.88);--grit:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .34 0 0 0 0 .24 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");--fell:'IM Fell English',Georgia,'Times New Roman',serif;--fellsc:'IM Fell English SC','IM Fell English',Georgia,serif;--type:'Special Elite','Courier New',monospace}
 html,body{font-family:var(--fell);color:var(--bone)}
-.dwp{background:var(--grit),var(--panel);border:1px solid var(--edge);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6),inset 0 0 28px rgba(0,0,0,.75),0 8px 26px rgba(0,0,0,.55)}
 /* missão */
 #hud{text-shadow:0 1px 2px #000}
 #hud .mc{background:var(--grit),linear-gradient(100deg,rgba(15,12,9,.9),rgba(15,12,9,.55));border-radius:1px;border:1px solid var(--edge);border-left:3px solid var(--blood);box-shadow:inset 0 0 24px rgba(0,0,0,.7),0 6px 20px rgba(0,0,0,.45)}

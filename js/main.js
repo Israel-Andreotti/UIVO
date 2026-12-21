@@ -1,5 +1,3 @@
-function fmt(t){const m=Math.floor(t/60),s=Math.floor(t%60);return m+' min '+String(s).padStart(2,'0')+' s'}
-
 function frame(){
   requestAnimationFrame(frame);
   const dt=Math.min(clock.getDelta(),.05);

@@ -1,1 +1,1 @@
-#map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,82vh);height:min(88vw,82vh);display:none;z-index:7;border-radius:10px;border:1px solid #333;box-shadow:0 0 40px #000;pointer-events:none}
+#map{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(88vw,82vh);height:min(88vw,82vh);display:none;z-index:7;pointer-events:none;rotate:-1.2deg}/* papel: o recorte, a sombra e as manchas são desenhados no próprio canvas */

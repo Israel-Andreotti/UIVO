@@ -2,7 +2,6 @@
    perto da última pista e confere um por um: chega, fareja de frente e só então se abaixa para olhar lá dentro.
    Se for o seu, é preciso recuar da porta (S) e prender a respiração (Espaço) enquanto ele olha.
    Wo.hunt={list,i,ph,t,T,fake,know}   fases (ph): go (andando até lá), front (farejando de pé), peek (olhando lá dentro) */
-const HIDEK={closet:'armário',bush:'moita',corn:'milharal'};
 /* onde o jogador está escondido agora (ou null) */
 function hidePlace(){if(!P.hidden)return null;if(P.closet)return{kind:'closet',ref:P.cl};
   const b=bushes.find(b=>Math.hypot(b.x-P.x,b.z-P.z)<1.35);return b?{kind:'bush',ref:b}:{kind:'corn',ref:null}}
@@ -52,7 +51,7 @@ function huntStep(dt,aggro){
       if(H.know){if(huntOnPlayer())P.sus=1;else{H.know=false}}
       H.dur=p.kind==='look'?rand(1.3,2.2):p.again?.6:rand(1.5,2.4);return at}
     if(H.t>(H.know?9:16)){huntNext();return at}
-    return{spd:H.know?5.6:(2.8+aggro*.4)*(p.kind==='look'&&H.fake?1.25:1),tx:p.sx,tz:p.sz}}
+    return{spd:H.know?5.6:(3.5+aggro*.4)*(p.kind==='look'&&H.fake?1.25:1),tx:p.sx,tz:p.sz}}
   Wo.path=null;
   /* acerta o pé devagar até ficar bem de frente */
   const k=Math.min(1,dt*3),np=moveCol({x:Wo.x,z:Wo.z},(p.sx-Wo.x)*k,(p.sz-Wo.z)*k,.45);Wo.x=np.x;Wo.z=np.z;

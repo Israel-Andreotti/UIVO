@@ -5,10 +5,13 @@ function throwRock(){if(state!=='play'||!P.rocks||P.closet)return;P.rocks--;setO
   ROCKS.push({m,x,y,z,vx:fx*14,vy:fy*14+3.5,vz:fz*14,t:0,done:false})}
 function rockLand(x,z,wall){const pn={x,y:.5,z,ref:4,roll:1};thud(wall?190:140,.7,pn,.07);burst('highpass',wall?1900:950,.6,.12,pn);setTimeout(()=>burst('highpass',1300,.3,.08,pn),110);
   if(Wo.state!=='chase'&&Wo.state!=='flee'&&Wo.state!=='dead'&&Math.hypot(Wo.x-x,Wo.z-z)<32){Wo.state='investigate';Wo.target={x,z};Wo.search=0;Wo.circle=null;Wo.path=null;think('lure','Funcionou... ele foi atrás do barulho.',2.6)}}
+/* janela aberta: a pedra passa pelo vão (1,1 m de largura, entre 1 m e 2 m de altura do piso) */
+function throughWindow(x,y,z){for(const w of WINS){if(!w.open||w.wy===undefined)continue;const az=w.nz!==0,along=az?x-w.x:z-w.z,acr=az?z-w.z:x-w.x;
+  if(Math.abs(along)<.5&&Math.abs(acr)<.4&&Math.abs(y-w.wy)<.44)return true}return false}
 function updateRocks(dt){
   for(const r of ROCKS){if(r.done){r.t+=dt;continue}
     for(let i=0;i<4&&!r.done;i++){const h=dt/4;r.vy-=15*h;const nx=r.x+r.vx*h,nz=r.z+r.vz*h,ny=r.y+r.vy*h;let hit=false;
-      if(!r.hit){for(const w of SOLIDS)if(Math.abs(nx-w.x)<w.hx&&Math.abs(nz-w.z)<w.hz&&ny<groundAt(nx,nz)+3.3&&!(w.top!==undefined&&ny>w.top)){hit=true;break}
+      if(!r.hit){for(const w of SOLIDS)if(Math.abs(nx-w.x)<w.hx&&Math.abs(nz-w.z)<w.hz&&ny<(w.top!==undefined?w.top:w.rt!==undefined?w.rt:groundAt(nx,nz)+3.3)&&!(w.bot!==undefined&&ny<w.bot)&&!throughWindow(nx,ny,nz)){hit=true;break}
         if(!hit)for(const t of near(nx,nz))if(Math.hypot(t.x-nx,t.z-nz)<t.r+.05){hit=true;break}}
       if(Math.hypot(nx,nz)>MAPR+8){r.done=true;break}
       /* bateu em parede/árvore: quica pra trás e cai até o chão em vez de ficar parada no ar */

@@ -1,18 +1,26 @@
-const GUNITEM={gun:true};
-function nearestItem(){
-  if(P.closet)return null;
-  if(!P.gun&&Math.hypot(P.x-GUNPOS.x,P.z-GUNPOS.z)<1.9)return GUNITEM;
-  let best=null,bd=1.9;for(const p of pickups){if(p.taken)continue;const d=Math.hypot(p.x-P.x,p.z-P.z);if(d<bd){bd=d;best=p}}
-  return best;
-}
 const itemName=it=>it.gun?'a espingarda':(it.type==='bullet'?'a bala de prata':it.type==='can'?'o galão de gasolina':it.type==='rock'?'as pedras':it.type==='med'?'o curativo':it.type==='spray'?'o spray de urso':it.type==='carbat'?'a bateria do carro':it.type==='key'?'a chave':it.type==='axe'?'o machado':it.type==='note'?'o bilhete':'a pilha');
+/* ITENS ANTES DA HORA: gasolina, bateria do carro e chave só podem ser pegos depois que o personagem descobre que precisa deles.
+   Antes disso ele só repara neles, e o lugar fica marcado no mapa (M); quando descobrir a necessidade, ele lembra onde viu. */
+const NEEDKNOW={can:()=>P.know.fuel,carbat:()=>P.know.bat,key:()=>P.know.lock};
+const SEENMSG={can:'Gasolina. Não preciso disso agora... mas é bom saber onde tem.',carbat:'Uma bateria de carro. Agora não serve pra nada... vou lembrar daqui.',key:'Uma chavinha. Não sei do que é... vou deixar aqui por enquanto.'};
+const tooEarly=p=>NEEDKNOW[p.type]&&!NEEDKNOW[p.type]();
+function markSeen(p){P.spot=P.spot||[];if(!P.spot.includes(p))P.spot.push(p)}
+const itemPos=p=>p.cont?{x:p.cont.x,z:p.cont.z}:{x:p.x,z:p.z};
+function placeName(q){const b=inB(q.x,q.z);if(b>=0){const n=BUILDS[b].name.toLowerCase();return (/^ruínas/.test(n)?'nas ':/^(celeiro|galpão)/.test(n)?'no ':'na ')+n}
+  if(Math.hypot(q.x-CAMP.x,q.z-CAMP.z)<12)return 'no acampamento';if(Math.abs(q.z-ROADZ)<12)return 'perto da estrada';return 'no mato'}
+/* quando descobre que precisa, lembra de onde viu */
+function seenRemind(){P.reminded=P.reminded||{};for(const t of['can','carbat','key']){if(P.reminded[t]||!NEEDKNOW[t]())continue;
+  const p=(P.spot||[]).find(q=>q.type===t&&!q.taken);if(!p)continue;P.reminded[t]=1;const w=placeName(itemPos(p));
+  think('rem'+t,(t==='can'?'Eu vi gasolina ':t==='carbat'?'Eu vi uma bateria de carro ':'Aquela chavinha que eu vi ')+w+'. Tá marcado no mapa.',4)}}
 function takeItem(it){
   {const k=it.gun?'gun':{rock:'rock',spray:'spray',med:'med',batt:'cell'}[it.type];if(k&&!canTake(k)){tip('Mochila cheia: só cabem 3 tipos de item. Largue algo com Q ou abra a mochila (Tab).',3);burst('lowpass',300,.12,.1,0);return}}
   if(it.gun){
     P.gun=true;WALLGUN.visible=false;chime();creak();say('Espingarda',1.6);think('gun',P.ammo?'Balas de prata servem nela. Ainda bem.':'Descarregada. Preciso de munição.',3);
     setObj();return}
   const p=it;
-  if(p.type==='note'){showNote(p.note);return}
+  /* o bilhete vai para a mochila (dá pra reler lá) e some do lugar */
+  if(tooEarly(p)){markSeen(p);think('early'+p.type,SEENMSG[p.type],3.2);tip('Marcado no mapa (M).',2.4);return}
+  if(p.type==='note'){p.taken=true;p.g.visible=false;showNote(p.note);return}
   if(p.type==='carbat'){if(P.can){tip('Você já está carregando um galão. Deixe no carro primeiro.',2.5);return}
     p.taken=true;p.g.visible=false;P.batCar=true;P.batP=p;burst('lowpass',300,.3,.2,0);think('bat1','Pesada... mas deve servir no carro.',3);tip('Leve até o carro.',3);setObj();return}
   if(p.type==='key'){p.taken=true;p.g.visible=false;P.key=true;burst('highpass',3200,.12,.08,0);think('key1','Uma chavinha de cadeado... do Seu Tonho?',3);setObj();return}

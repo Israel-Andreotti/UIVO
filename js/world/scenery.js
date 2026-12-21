@@ -95,9 +95,9 @@ const logM=new THREE.MeshLambertMaterial({color:0x3a2a1c,map:TEX.bark}),cutM=new
  for(const[cx,cz,sz]of[[x0+1.8,z1-.8,.6],[x0+2.3,z1-.6,.5],[x0+1.9,z1-.75,.45]]){const gc=Math.min(groundY(cx-sz/2,cz-sz/2),groundY(cx+sz/2,cz+sz/2),groundY(cx-sz/2,cz+sz/2),groundY(cx+sz/2,cz-sz/2))-.03;box(sz,sz,sz,MAT.wood,cx,gc+sz/2+(sz<.5?.6:0),cz)}
  solid(x0+2,z1-.7,1.2,1,false);CLEAR.push({x:(x0+x1)/2,z:(z0+z1)/2,hw:2,hd:3})}
  /* troncos caídos e tocos na mata */
- let nl=0,ns=0;for(let i=0;i<400&&(nl<9||ns<16);i++){const a=rand(0,6.28),r=rand(9,43),x=Math.cos(a)*r,z=Math.sin(a)*r;
+ let nl=0,ns=0;for(let i=0;i<400&&(nl<14||ns<26);i++){const a=rand(0,6.28),r=rand(9,43)*WS,x=Math.cos(a)*r,z=Math.sin(a)*r;
    /* longe da ponte (4,30.6) e do leito do riacho, para não bloquear a travessia */
-   if(nearBuild(x,z,2.5)||Math.abs(z-ROADZ)<5||Math.hypot(x-CARX,z-ROADZ)<7||Math.hypot(x-4,z-30.6)<7||doorZone(x,z,1)||(z>21&&z<42&&creekNear(x,z).d<CRW+1.5))continue;const y=groundY(x,z);
+   if(nearBuild(x,z,2.5)||Math.abs(z-ROADZ)<5||Math.hypot(x-CARX,z-ROADZ)<7||Math.hypot(x-4*WS,z-30.6*WS)<7||doorZone(x,z,1)||(z>21*WS&&z<42*WS+3&&creekNear(x,z).d<CRW+1.5))continue;const y=groundY(x,z);
    if(nl<9&&Math.random()<.4){const L=rand(2.5,4.5),rot=rand(0,3.14),l=cyl(rand(.18,.28),L,logM,x,y+.2,z,8);l.rotation.set(0,rot,Math.PI/2);
      for(const s of[-1,1]){const e=cyl(.2,.01,cutM,x+Math.cos(rot)*L/2*s,y+.2,z-Math.sin(rot)*L/2*s,8);e.rotation.set(0,rot,Math.PI/2)}
      const ns2=Math.ceil(L/.5);for(let k=0;k<ns2;k++){const t=(k+.5)/ns2-.5,px=x+Math.cos(rot)*L*t,pz=z-Math.sin(rot)*L*t;solid(px,pz,.42,.42,false);SOLIDS[SOLIDS.length-1].top=y+.4;CLEAR.push({x:px,z:pz,hw:.3,hd:.3})}nl++}

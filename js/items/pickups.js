@@ -17,7 +17,7 @@ function makeCan(){const g=new THREE.Group();
   const sp=new THREE.Mesh(new THREE.CylinderGeometry(.025,.03,.1,8),canD);sp.position.set(.12,.47,0);sp.rotation.z=-.5;g.add(sp);
   const lm=new THREE.MeshBasicMaterial({color:0x6a5c18});for(const z of[.081,-.081]){const l=new THREE.Mesh(new THREE.PlaneGeometry(.18,.11),lm);l.position.set(0,.22,z);if(z<0)l.rotation.y=Math.PI;g.add(l)}
   return g}
-const canSpots=[{x:CAMP.x+2.2,z:CAMP.z-.4},{x:BARN.x+2.5,z:BARN.bz+BARN.out*1.6,loft:true},{x:SHED.x-.9,z:SHED.z-.3},{x:HUNT.x+2,z:HUNT.z+2},{x:RUIN.x+1.3,z:RUIN.z-1.2}];
+const canSpots=[{x:CAMP.x+2.2,z:CAMP.z-.4},{x:BARN.x+2.5,z:BARN.bz+BARN.out*1.6},IPB(SHED,-.9,-.3),IPB(HUNT,2,2),IPB(RUIN,1.3,-1.2)];
 /* gasolina fracionada: galões cheios, galões pela metade e garrafas espalhadas; cada um enche um pedaço do tanque (o tanque precisa de 100%) */
 function makeBottle(){const g=new THREE.Group(),lm=new THREE.MeshPhongMaterial({color:0xc8a838,transparent:true,opacity:.72,shininess:70,specular:0x666666});
   const b=new THREE.Mesh(new THREE.CylinderGeometry(.048,.048,.22,14),lm);b.rotation.z=Math.PI/2;b.position.y=.048;g.add(b);
@@ -46,7 +46,7 @@ battSpots.forEach(s=>{const g=makeCell();
 /* rocks to throw */
 const pebG=new THREE.DodecahedronGeometry(.09,0),pebM=new THREE.MeshLambertMaterial({color:0x8a8880,map:TEX.stone});
 {const rs=[{x:CARX+2.5,z:ROADZ+3.6},{x:3.2,z:1.2}];
- for(let i=0;i<70&&rs.length<10;i++){const a=rand(0,6.28),r=rand(6,40),x=Math.cos(a)*r,z=Math.sin(a)*r;
+ for(let i=0;i<160&&rs.length<18;i++){const a=rand(0,6.28),r=rand(6,40)*WS,x=Math.cos(a)*r,z=Math.sin(a)*r;
    if(nearBuild(x,z,1.5)||Math.abs(z-ROADZ)<3.5||near(x,z).some(t=>Math.hypot(t.x-x,t.z-z)<t.r+.8)||rs.some(q=>Math.hypot(q.x-x,q.z-z)<7))continue;rs.push({x,z})}
  rs.forEach(q=>{const g=new THREE.Group();for(let k=0;k<3;k++){const m=new THREE.Mesh(pebG,pebM);m.position.set(rand(-.13,.13),.06,rand(-.13,.13));m.scale.setScalar(rand(.7,1.2));m.rotation.set(rand(0,3),rand(0,3),0);g.add(m)}
    const fy=groundAt(q.x,q.z);g.position.set(q.x,fy,q.z);scene.add(g);pickups.push({g,type:'rock',x:q.x,z:q.z,fy})})}

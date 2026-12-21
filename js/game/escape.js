@@ -8,7 +8,7 @@ function escOnce(k,at){if(ET>=at&&!esc[k]){esc[k]=1;return true}return false}
 function updateEscape(dt){
   ET+=dt;
   let cx=CARX;if(ET>3.2){const t=ET-3.2;cx=CARX+3.5*t*t}
-  CAR.position.set(cx,groundY(cx,ROADZ),ROADZ);flash.intensity=0;carLamp.intensity=3;
+  CAR.position.set(cx,groundY(cx,ROADZ),ROADZ);flash.intensity=0;carLamp.intensity=3;CAR.userData.hl.color.set(0xfff4d8);
   if(escOnce('a',.2)){playBuf('dclose',1.1,0,1);cap('Vamos...',1.6)}
   if(escOnce('b',.9)){if(SFX.ign){const s=AC.createBufferSource(),g=AC.createGain();s.buffer=SFX.ign;g.gain.value=.9;s.connect(g);g.connect(master);s.start(0,1.85,1.5)}else crank(10)}
   if(escOnce('c',2.6)){engine=startEngine(.6);thud(60,.6,0,.3);cap('Pegou!',1.4)}

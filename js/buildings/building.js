@@ -59,6 +59,9 @@ const box=(w,h,d,mat,x,y,z)=>{const m=new THREE.Mesh(uvBox(new THREE.BoxGeometry
 const solid=(x,z,w,d,occ)=>{const o={x,z,hx:w/2,hz:d/2};SOLIDS.push(o);if(occ)OCC.push(o)};
 function baseAt(x,z,w,d){let m=-9;for(let i=0;i<=10;i++)for(let j=0;j<=10;j++)m=Math.max(m,groundY(x-w/2-.3+(w+.6)*i/10,z-d/2-.3+(d+.6)*j/10));return m+.08}
 function building(o){
+  if(o.k&&o.k!==1){const k=o.k,hw=o.w/2,hd=o.d/2;o.w0=o.w;o.d0=o.d;o.w*=k;o.d*=k;if(o.doorX)o.doorX=ipm(o.doorX,hw,k);
+    for(const pt of o.parts||[]){const ax=pt.ax==='x',ha=ax?hw:hd,hb=ax?hd:hw;pt.from=ipm(pt.from,ha,k);pt.to=ipm(pt.to,ha,k);pt.at=ipm(pt.at,hb,k);pt.gaps=(pt.gaps||[]).map(([c,wd,dr])=>[ipm(c,ha,k),wd,dr])}
+    for(const wg of o.wings||[]){wg.w*=1+(k-1)*.6;wg.d*=1+(k-1)*.6}}
   const wrect=wg=>{const fz=o.z-o.d/2,bz=o.z+o.d/2,lx=o.x-o.w/2,rx=o.x+o.w/2;
     if(wg.side==='b'){const xc=lx+wg.t*o.w;return{x0:xc-wg.w/2,x1:xc+wg.w/2,z0:bz,z1:bz+wg.d}}
     const zc=fz+wg.t*o.d;return wg.side==='l'?{x0:lx-wg.d,x1:lx,z0:zc-wg.w/2,z1:zc+wg.w/2}:{x0:rx,x1:rx+wg.d,z0:zc-wg.w/2,z1:zc+wg.w/2}};
@@ -86,7 +89,7 @@ function building(o){
       let cur=0,cs=0;const y0=base-1.5,yt=base+h;
       for(const op of ops){const c=op.c,hw=op.hw,cx=ax?start+c:wx,cz=ax?wz:start+c;piece(cur,c-hw,y0,yt,true);
         if(op.win){piece(c-hw,c+hw,y0,base+1,false);piece(c-hw,c+hw,base+2,yt,false);
-          WINS.push({x:cx,z:cz,nx:n[0],nz:n[1],open:true,ang:1,pv:hinged(cx,base+1.5,cz,n[0],n[1],1.1,1,2),occ:ax?{x:cx,z:wz,hx:hw,hz:.15}:{x:wx,z:cz,hx:.15,hz:hw}})}
+          WINS.push({x:cx,z:cz,wy:base+1.5,nx:n[0],nz:n[1],open:true,ang:1,pv:hinged(cx,base+1.5,cz,n[0],n[1],1.1,1,2),occ:ax?{x:cx,z:wz,hx:hw,hz:.15}:{x:wx,z:cz,hx:.15,hz:hw}})}
         else if(op.arch){piece(c-hw,c+hw,base+2.3,yt,false);seg(cs,c-hw);cs=c+hw;NAVGAPS.push({x:cx,z:cz,ax:ax?'x':'z',len:hw*2})}
         else{piece(c-hw,c+hw,base+2.2,yt,false);seg(cs,c-hw);cs=c+hw;mkDoor(cx,cz,ax,hw,n[0],n[1],true)}
         cur=c+hw}
@@ -110,7 +113,7 @@ function building(o){
         const seg=(a,b)=>{if(b-a<.02)return;const m=from+(a+b)/2,len=b-a;SOLIDS.push(ax?{x:m,z:fixed,hx:len/2,hz:T/2}:{x:fixed,z:m,hx:T/2,hz:len/2})};
         for(const op of ops){const c=op.c*L,hw=op.hw,cx=ax?from+c:fixed,cz=ax?fixed:from+c;piece(cur,c-hw,y0,yt,true);
           if(op.win){piece(c-hw,c+hw,y0,base+1,false);piece(c-hw,c+hw,base+2,yt,false);
-            WINS.push({x:cx,z:cz,nx:n[0],nz:n[1],open:true,ang:1,pv:hinged(cx,base+1.5,cz,n[0],n[1],1.1,1,2),occ:ax?{x:cx,z:fixed,hx:hw,hz:.15}:{x:fixed,z:cz,hx:.15,hz:hw}})}
+            WINS.push({x:cx,z:cz,wy:base+1.5,nx:n[0],nz:n[1],open:true,ang:1,pv:hinged(cx,base+1.5,cz,n[0],n[1],1.1,1,2),occ:ax?{x:cx,z:fixed,hx:hw,hz:.15}:{x:fixed,z:cz,hx:.15,hz:hw}})}
           else{piece(c-hw,c+hw,base+2.2,yt,false);seg(cs,c-hw);cs=c+hw;mkDoor(cx,cz,ax,hw,n[0],n[1],true)}cur=c+hw}
         piece(cur,L,y0,yt,true);seg(cs,L)};
       const O=(wg.ops||[]),ofs=k=>O.filter(v=>v[0]===k).map(v=>v[2]?{c:v[1],hw:v[2]/2}:{c:v[1],hw:.55,win:1});
@@ -133,7 +136,9 @@ function building(o){
       else{const ox=wg.side==='l'?r.x0-.18:r.x1+.18;box(.16,fd,D+.3,MAT.stone,ox,fy,czw);box(W,fd,.16,MAT.stone,cxw,fy,r.z0-.18);box(W,fd,.16,MAT.stone,cxw,fy,r.z1+.18);box(.28,.18,D+.3,MAT.dwood,wg.side==='l'?r.x0:r.x1,base+wh-.08,czw)}
     });
     o._front=front}
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(o.w,o.d),o.ruin?MAT.stone:MAT.dwood);fl.rotation.x=-Math.PI/2;fl.position.set(o.x,base+.01,o.z);scene.add(fl);
+  /* ruína não tem fundação nas bordas: o piso vira uma laje grossa de pedra até o chão, em vez de uma folha fina flutuando */
+  if(o.ruin)box(o.w+.3,1.6,o.d+.3,MAT.stone,o.x,base-.79,o.z);
+  else{const fl=new THREE.Mesh(new THREE.PlaneGeometry(o.w,o.d),MAT.dwood);fl.rotation.x=-Math.PI/2;fl.position.set(o.x,base+.01,o.z);scene.add(fl)}
   if(o.roof==='gable'){const rise=o.rise||2,hw=o.w/2+.35,len=Math.hypot(hw,rise)+.15,ang=Math.atan2(rise,hw);
     for(const s of[-1,1]){const p=box(len,.15,o.d+.6,o.roofMat||MAT.roof,o.x+s*hw/2,base+h+rise/2,o.z);p.rotation.z=-s*ang}
     const sh=new THREE.Shape();sh.moveTo(-o.w/2,0);sh.lineTo(o.w/2,0);sh.lineTo(0,rise);sh.lineTo(-o.w/2,0);
@@ -148,6 +153,6 @@ function building(o){
   if(o.roof==='gable')box(.22,.22,o.d+.7,MAT.dwood,o.x,base+h+(o.rise||2)+.02,o.z);
   if(!o.ruin)detail(o,base,h,fz,bz,lx,rx,d0,w0);
   if(o.ruin)NAVGAPS.push({x:dx,z:fz,ax:'x',len:dw*2});
-  const B={x:o.x,z:o.z,w:o.w,d:o.d,base,fz,bz,lx,rx,dw:o.ruin?0:dw,name:o.name,out:-1,door:{x:dx,zIn:fz+1.2,zOut:fz-1.2},dr:o.ruin?null:o._front,extDoors:DOORS.slice(d0).filter(d=>d.ext),wings:WR.map((r,i)=>({x:(r.x0+r.x1)/2,z:(r.z0+r.z1)/2,w:r.x1-r.x0,d:r.z1-r.z0,side:o.wings[i].side}))};
+  const B={x:o.x,z:o.z,w:o.w,d:o.d,k:o.k||1,w0:o.w0||o.w,d0:o.d0||o.d,base,fz,bz,lx,rx,dw:o.ruin?0:dw,name:o.name,out:-1,door:{x:dx,zIn:fz+1.2,zOut:fz-1.2},dr:o.ruin?null:o._front,extDoors:DOORS.slice(d0).filter(d=>d.ext),wings:WR.map((r,i)=>({x:(r.x0+r.x1)/2,z:(r.z0+r.z1)/2,w:r.x1-r.x0,d:r.z1-r.z0,side:o.wings[i].side}))};
   BUILDS.push(B);return B;
 }

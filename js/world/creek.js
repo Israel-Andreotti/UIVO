@@ -31,7 +31,7 @@ const waterM=new THREE.MeshPhongMaterial({map:waterTex,color:0x8ab0c0,specular:0
  const mm=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.16});
  for(let i=0;i<pts.length;i+=4){const p=pts[i],sp=new THREE.Sprite(mm);sp.scale.set(rand(6,9),rand(1.2,1.8),1);sp.position.set(p.x,rawGround(p.x,p.z)-.1,p.z);scene.add(sp)}}
 /* ponte de madeira onde a trilha dos fundos da cabana cruza o riacho */
-const BRIDGE={x:4,z:30.6};
+const BRIDGE={x:4*WS,z:30.6*WS};
 {const bx=BRIDGE.x,z0=BRIDGE.z-3.6,z1=BRIDGE.z+3.6,y=Math.max(rawGround(bx,z0),rawGround(bx,z1))+.12,w=1.7;BRIDGE.y=y;
  for(let z=z0+.12;z<z1;z+=.28){const pl=box(w,.07,.25,MAT.wood,bx+rand(-.03,.03),y-.035,z);pl.rotation.y=rand(-.03,.03)}
  for(const sx of[-1,1]){box(.14,.2,z1-z0,MAT.dwood,bx+sx*(w/2-.07),y-.16,BRIDGE.z);

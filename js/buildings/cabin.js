@@ -1,10 +1,10 @@
-/* 1. sua cabana (spawn): sala, quarto e cozinha */
-const CAB=building({x:0,z:8.75,w:14,d:11,h:3,doorX:2.1,win:[['l',.25],['l',.78],['r',.13],['r',.82],['b',.38]],doors:[['b',.8,1.2]],
-  parts:[{ax:'x',at:0,from:-7,to:7,gaps:[[-3.5,1.2,true],[3.5,1.3,false]]},{ax:'z',at:0,from:0,to:5.5,gaps:[[2.75,1.1,false]]}],name:'Sua cabana'});
+/* 1. casa da beira da estrada (perto de onde o carro quebra): sala, quarto e cozinha. Não é do personagem: é da Marta e do J. */
+const CAB=building({x:0,z:8.75,w:14,d:11,k:1.25,h:3,doorX:2.1,win:[['l',.25],['l',.78],['r',.13],['r',.82],['b',.38]],doors:[['b',.8,1.2]],
+  parts:[{ax:'x',at:0,from:-7,to:7,gaps:[[-3.5,1.2,true],[3.5,1.3,false]]},{ax:'z',at:0,from:0,to:5.5,gaps:[[2.75,1.1,false]]}],name:'Casa da beira da estrada'});
 {
 const b=CAB.base,fz=CAB.fz;
 box(CAB.w,.1,CAB.d,MAT.dwood,CAB.x,b+2.95,CAB.z);
-const r=new THREE.Mesh(new THREE.ConeGeometry(10.6,2.9,4),MAT.roof);r.rotation.y=Math.PI/4;r.position.set(CAB.x,b+4.45,CAB.z);r.scale.set(1,1,.79);scene.add(r);
+const r=new THREE.Mesh(new THREE.ConeGeometry(10.6*CAB.k,2.9,4),MAT.roof);r.rotation.y=Math.PI/4;r.position.set(CAB.x,b+4.45,CAB.z);r.scale.set(1,1,.79);scene.add(r);
 const lamp=new THREE.PointLight(0xff8a30,.8,9,1.5);lamp.position.set(-3.5,b+1.8,fz-1.3);scene.add(lamp);LAMPS.push(lamp);
 const inl=new THREE.PointLight(0xff7a20,.55,6,1.6);inl.position.set(cx(2.6),b+1.5,cz(9.4));scene.add(inl);LAMPS.push(inl);
 const ll=new THREE.PointLight(0xff9040,.35,6,1.6);ll.position.set(cx(-1.5),b+2,cz(5.2));scene.add(ll);LAMPS.push(ll);
@@ -23,7 +23,7 @@ const ll=new THREE.PointLight(0xff9040,.35,6,1.6);ll.position.set(cx(-1.5),b+2,c
 }
 /* sala */
 /* cozinha */
-box(.06,.18,.06,new THREE.MeshBasicMaterial({color:0xffe0a0}),6.45,b+.89,12.15);
+{const q=IP(CAB,6.45,12.15);box(.06,.18,.06,new THREE.MeshBasicMaterial({color:0xffe0a0}),q.x,b+.89,q.z)}
 /* quarto */
 closet(CAB,cx(-2.2));
 WALLGUN.position.y+=b;gunLight.position.y+=b;

@@ -10,7 +10,7 @@ function dropItem(kind){if((state!=='play'&&state!=='inv')||P.closet||P.ladder)r
   else if(k==='cell'&&P.cells>0){P.cells--;g=makeCell();type='batt'}
   else if(k==='spray'&&P.spray>0){extra.uses=P.spray;P.spray=0;g=makeSpray()}
   else if(k==='rock'&&P.rocks>0){P.rocks--;extra.n=1;g=new THREE.Group();const m=new THREE.Mesh(pebG,pebM);m.position.y=.06;g.add(m)}
-  if(!g){tip(k==='gun'?'A espingarda fica com você.':'Nada para largar.',1.6);return}
+  if(!g){tip('Nada para largar.',1.6);return}
   scene.add(g);const p=Object.assign({g,type,x:0,z:0,fy:0,dyn:true},extra);pickups.push(p);placeDrop(p,s.x,s.z);
   click();tip({med:'Curativo largado',batt:'Pilha largada',spray:'Spray largado',rock:'Pedra largada'}[type],1.4);
   if(!selOk(P.sel))selStep(1);if(state==='inv')bagRender()}

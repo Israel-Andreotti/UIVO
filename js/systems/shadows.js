@@ -1,6 +1,6 @@
 /* SOMBRAS SOB DEMANDA: o farol do carro e as lâmpadas ficam parados, então o mapa de sombra deles só é refeito
    quando a luz muda, quando algo do cenário se mexe ou enquanto o lobisomem passa pelo facho. A lanterna continua a cada quadro. */
-const STILLSH=[carLamp,...SHPOOL].map(l=>{l.shadow.autoUpdate=false;l.shadow.needsUpdate=true;return{l,key:'',wolf:false}});
+const STILLSH=[carLamp,STREETLAMP,...SHPOOL].map(l=>{l.shadow.autoUpdate=false;l.shadow.needsUpdate=true;return{l,key:'',wolf:false}});
 let sceneK=0,flashOn=true;const _ws=new THREE.Sphere(new THREE.Vector3(),2.6);
 /* impressão digital do que se mexe no cenário (portas, janelas, móveis, caixas, capô, árvore, itens): mudou o número, algo se mexeu */
 function sceneKey(){

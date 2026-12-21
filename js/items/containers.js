@@ -30,12 +30,20 @@ const KINDS={
     B3(g,W-.06,.02,D-.05,steel,0,.9,0);B3(g,W-.06,.02,D-.05,steel,0,1.35,0);const pv=new THREE.Group();pv.position.set(W/2,0,D/2);g.add(pv);
     B3(pv,W-.01,H-.08,.02,steel,-(W-.01)/2,H/2,.01);for(let i=0;i<5;i++)B3(pv,W*.45,.012,.006,steelD,-(W-.01)/2,H-.2-i*.04,.023);
     B3(pv,.03,.12,.03,steelD,-(W-.06),H*.55,.03);c.parts=[{o:pv,ax:'y',to:1.8}]}},
-  crate:{w:.85,h:.5,d:.5,iy:.12,label:'o baú',build(g,c,m){const W=.85,H=.5,D=.5,M=m||wood;
+  /* baú mais raso: agachado já dá pra ver o que tem no fundo */
+  crate:{w:.85,h:.3,d:.5,iy:.1,label:'o baú',build(g,c,m){const W=.85,H=.3,D=.5,M=m||wood;
     B3(g,W,.04,D,M,0,.02,0);for(const sx of[-1,1])B3(g,.04,H,D,M,sx*(W/2-.02),H/2,0);for(const sz of[-1,1])B3(g,W,H,.04,M,0,H/2,sz*(D/2-.02));
     B3(g,W-.08,.01,D-.08,inner,0,.045,0);for(const sx of[-1,1])B3(g,.05,H+.01,D+.01,m?steelD:woodD,sx*(W/2-.12),H/2,0);
     const pv=new THREE.Group();pv.position.set(0,H,-D/2);g.add(pv);B3(pv,W+.02,.05,D+.02,M,0,.025,D/2);B3(pv,.12,.05,.03,steelD,0,-.02,D+.01);
     c.parts=[{o:pv,ax:'x',to:-1.75}]}}
 };
+/* destaque do item dentro de móvel aberto: um brilho quente pulsando em volta dele, que some ao fechar ou pegar */
+const GLOWTEX=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),gr=x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(255,255,255,.45)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+function itemGlow(){for(const c of CONTS){const it=c.item;if(!it)continue;let s=it.glow;
+  if(!s){s=it.glow=new THREE.Sprite(new THREE.SpriteMaterial({map:GLOWTEX,color:0xffc878,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));it.g.add(s)}
+  if(s.parent!==it.g)it.g.add(s);const sc=it.g.scale.x||1;s.scale.setScalar(.62/sc);s.position.set(0,.09/sc,0);
+  const v=it.taken?0:(c.t||0)*(.62+.25*Math.sin(time*3.4));s.material.opacity=v;s.visible=v>.01}}
 const free=(x,z,hw,hd,self)=>Math.hypot(x-GUNPOS.x,z-GUNPOS.z)>1.1+Math.max(hw,hd)&&!SOLIDS.some(o=>Math.abs(o.x-x)<o.hx+hw+(o.keep?1:0)&&Math.abs(o.z-z)<o.hz+hd+(o.keep?1:0))&&!FURN.some(f=>Math.hypot(f.x-x,f.z-z)<(/bed/i.test(f.m)?1.45:/table|sofa|bookcase|kitchen|lounge|armchair/i.test(f.m)?.95:.6)+Math.max(hw,hd)*.6)&&!CLOSETS.some(c=>Math.hypot(c.x-x,c.z-z)<1.3+Math.max(hw,hd))
   &&!DOORS.some(d=>Math.hypot(d.x-x,d.z-z)<1.25+Math.max(hw,hd))&&!NAVGAPS.some(g=>Math.hypot(g.x-x,g.z-z)<1.1+Math.max(hw,hd))&&!CONTS.some(c=>Math.hypot(c.x-x,c.z-z)<1.1);
 /* encosta o móvel numa parede (xmin/xmax/zmin/zmax) do prédio B, começando na fração t e deslizando até achar lugar livre */
@@ -50,7 +58,7 @@ function contAt(kind,B,side,t,item,opt){const K=KINDS[kind],o=opt||{};
   if(!o._fb)console.warn('sem lugar para',kind,B.name);return null}
 function mkCont(kind,x,z,yaw,base,item,o){const K=KINDS[kind],g=new THREE.Group(),y0=base+(K.y0||0);g.position.set(x,y0,z);g.rotation.y=yaw;scene.add(g);
   const c={kind,x,z,yaw,base,y0,K,label:o.label||K.label,open:false,t:0,g,item:null};K.build(g,c,o.mat);
-  if(!K.y0)solid(x,z,Math.abs(Math.sin(yaw))>.5?K.d:K.w,Math.abs(Math.sin(yaw))>.5?K.w:K.d,false);
+  if(!K.y0){solid(x,z,Math.abs(Math.sin(yaw))>.5?K.d:K.w,Math.abs(Math.sin(yaw))>.5?K.w:K.d,false);SOLIDS[SOLIDS.length-1].rt=y0+(K.h||1)}
   if(item){const ig=item==='bullet'?makeShell():item==='spray'?makeSpray():makeMed();ig.scale.setScalar(item==='bullet'?1:.95);
     if(item==='spray'){ig.parent&&ig.parent.remove(ig);}
     const par=c.carry||g;ig.position.set(rand(-.08,.08),c.carry?-.08:K.iy,c.carry?0:.0);ig.rotation.y=rand(-.5,.5);par.add(ig);g.updateMatrixWorld(true);
@@ -64,18 +72,19 @@ function makeShell(){const g=new THREE.Group(),bx=new THREE.Mesh(new THREE.BoxGe
   const lb=new THREE.Mesh(new THREE.PlaneGeometry(.1,.05),new THREE.MeshBasicMaterial({color:0xb8b090}));lb.rotation.x=-Math.PI/2;lb.position.y=.071;g.add(lb);
   const b=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.11,8),bulletM);b.rotation.z=Math.PI/2;b.position.set(.02,.088,.025);g.add(b);
   const tp=new THREE.Mesh(new THREE.ConeGeometry(.018,.04,8),bulletM);tp.rotation.z=-Math.PI/2;tp.position.set(.095,.088,.025);g.add(tp);return g}
-/* balas de prata (5) */
-contAt('drawer',CAB,'xmin',.58,'bullet',{label:'a gaveta da cômoda'});
-contAt('locker',BARN,BARN.out>0?'zmin':'zmax',.7,'bullet',{label:'o armário de ferramentas'});
-contAt('cab',CHAPEL,CHAPEL.out>0?'zmin':'zmax',.25,'bullet',{label:'o armário da sacristia'});
-contAt('locker',HUNT,'xmax',.45,'bullet',{label:'o armário de armas'});
-mkCont('crate',CAMP.x+.9,CAMP.z-1.3,.5,groundY(CAMP.x+.9,CAMP.z-1.3),'bullet',{label:'o isopor',mat:blue});
+/* móveis que guardavam balas de prata: agora começam vazios e entram no sorteio de chave, pilhas e gasolina */
+contAt('drawer',CAB,'xmin',.58,null,{label:'a gaveta da cômoda'});
+contAt('locker',BARN,BARN.out>0?'zmin':'zmax',.7,null,{label:'o armário de ferramentas'});
+contAt('cab',CHAPEL,CHAPEL.out>0?'zmin':'zmax',.25,null,{label:'o armário da sacristia'});
+contAt('locker',HUNT,'xmax',.45,null,{label:'o armário de armas'});
+mkCont('crate',CAMP.x+.9,CAMP.z-1.3,.5,groundY(CAMP.x+.9,CAMP.z-1.3),null,{label:'o isopor',mat:blue});
 /* curativos (5) */
+/* só 2 curativos no mapa inteiro (o sorteio troca eles de móvel a cada partida) */
 mkCont('wall',.24,9.75,Math.PI/2,CAB.base,'med',{});
-contAt('locker',SHED,'xmax',.5,'med',{label:'o armário de metal'});
+contAt('locker',SHED,'xmax',.5,null,{label:'o armário de metal'});
 contAt('wall',CHAPEL,'xmin',.5,'med',{label:'o armário de remédios'});
-contAt('crate',HUNT,'zmin',.3,'med',{label:'o baú'});
-mkCont('crate',38.2,ROADZ-6.5,.35,groundY(38.2,ROADZ-6.5),'med',{label:'a caixa de ferramentas',mat:steel});
+contAt('crate',HUNT,'zmin',.3,null,{label:'o baú'});
+mkCont('crate',38.2,ROADZ-6.5,.35,groundY(38.2,ROADZ-6.5),null,{label:'a caixa de ferramentas',mat:steel});
 /* alguns vazios, pra deixar a busca tensa */
 contAt('cab',CAB,'zmin',.2,null,{label:'o armário da sala'});contAt('drawer',CAB,'zmax',.62,null,{label:'a gaveta da cozinha'});contAt('crate',BARN,'xmin',.5,null,{});contAt('drawer',CHAPEL,'xmax',.25,null,{label:'a gaveta do altar'});contAt('crate',RUIN,'xmax',.5,null,{label:'o baú velho'});
 /* mais móveis espalhados (dentro dos anexos também) para os itens poderem cair em vários lugares */

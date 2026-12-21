@@ -13,6 +13,5 @@ addEventListener('keydown',e=>{keys[e.code]=true;
   if(e.code==='BracketRight'||e.code==='BracketLeft'){VIS.g=clamp(VIS.g+(e.code==='BracketRight'?.1:-.1),.6,2.2);applyVis();tip('Brilho '+Math.round(VIS.g*100)+'%',1.2)}
   if(e.code==='Space'){e.preventDefault();if(!P.hidden&&!P.closet)jump()}
 });
-function nearestCloset(){let best=null,bd=1.8;for(const c of CLOSETS){const d=Math.hypot(P.x-c.x,P.z-c.z);if(d<bd){bd=d;best=c}}return best}
 let mapOpen=false;
 function toggleMap(){mapOpen=!mapOpen;$('map').style.display=mapOpen?'block':'none';click()}

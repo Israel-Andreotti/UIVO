@@ -26,7 +26,7 @@ function fuelUIHide(ms){clearTimeout(fuelHide);fuelHide=setTimeout(()=>$('fuelui
 function relockHint(dt){if(isTouch)return;const off=state==='play'&&document.pointerLockElement!==cv;unlockedT=off?unlockedT+dt:0;$('relock').style.display=unlockedT>.35?'block':'none'}
 document.addEventListener('pointerlockerror',()=>{if(state==='play')unlockedT=1});
 function updateHUD(nearX){
-  if((miniT=(miniT||0)+1)%3===0)drawMini();
+
   const hf=document.querySelectorAll('#hearts .hf');for(let i=0;i<3;i++)hf[i].style.width=Math.round(clamp((P.hp-i*100/3)/(100/3),0,1)*100)+'%';
   if(P.hp<lastHp-1){const h=$('hearts');h.classList.remove('hit');void h.offsetWidth;h.classList.add('hit')}lastHp=P.hp;
   {const segs=document.querySelectorAll('#sLight .bat b');segs.forEach((e,i)=>{const v=clamp(P.batt/25-i,0,1);e.classList.toggle('f',v>0);e.style.opacity=v>0?(.35+.65*v).toFixed(2):1});
@@ -42,19 +42,21 @@ function updateHUD(nearX){
     for(let i=0;i<SLOTN;i++){const el=$('sE'+i);el.style.display=i<P.slots.length?'none':'';el.style.order=i;el.querySelector('.k').textContent=i+1}
     $('sCan').style.order=9;$('sCan').style.display=P.can?'':'none';$('sCarBat').style.order=10;$('sCarBat').style.display=P.batCar?'':'none';$('sCarBat').classList.toggle('off',!P.batCar)}
   let t='',k='E';
-  if(SNIFF&&P.hidden){const back=!P.closet||P.lean>.6;
+  if(P.qte){}else if(SNIFF&&P.hidden){const back=!P.closet||P.lean>.6;
     if(P.closet&&SNIFF==='front'){t=back?'prepare-se para prender a respiração':'ele parou na frente: segure para recuar da porta';k=back?'Espaço':'S'}
     else if(P.closet&&SNIFF==='peek'){t=back&&P.hold?'não se mexa...':back?'prenda a respiração':P.hold?'recue da porta':'recue e prenda a respiração';k=back?'Espaço':P.hold?'S':'S + Espaço'}
     else if(SNIFF==='near'&&P.sus<.4&&!P.hold){t='ele está por perto: fique quieto e poupe o ar';k=''}
     else{t=P.hold?'segurando a respiração...':'ele está farejando: segure para prender a respiração';k='Espaço'}}
-  else if(P.closet){t='sair do '+P.cl.label}else if(nearX&&interText(nearX)){t=interText(nearX)}
+  else if(P.closet){t='sair do '+P.cl.label}else if(nearX&&interText(nearX)){t=interText(nearX);if(nearX.kind==='win'&&nearX.o.bar==='ok')k=''}
+  /* dicas dos itens na mão: curativo com E quando estiver ferido, pilha com R quando a lanterna estiver fraca */
+  else if(P.sel==='med'&&P.meds&&P.hp<100){t='fazer o curativo'}
+  else if(P.cells&&P.batt<97&&(P.sel==='cell'||P.batt<25)){t='trocar a pilha da lanterna';k='R'}
   if(t&&state==='play'&&!P.refuel&&!P.heal&&!P.vault){$('actt').textContent=t;$('actk').textContent=k;$('actk').style.display=k?'':'none';$('act').style.display='flex'}else $('act').style.display='none';
 }
 const escReady=()=>P.fuel>=FUELNEED&&P.batIn&&TREEX.cleared;
 function setObj(){
   const f=Math.min(P.fuel,FUELNEED),ok=v=>v?'✔':'✘';
   const K=P.know||{},parts=[];if(K.bat||P.batIn)parts.push('Bateria '+ok(P.batIn));if(K.tree||TREEX.cleared)parts.push('Estrada '+ok(TREEX.cleared));
-  const unk=!(K.fuel&&(K.bat||P.batIn)&&(K.tree||TREEX.cleared));
   /* cartão de missão: título conforme a fase, itens descobertos como checklist e o que está nas mãos */
   const go=escReady(),rows=[];P.objNew=P.objNew||{};
   if(K.fuel){const pips=P.batIn?'<span class="rt"><i class="fbar"><b style="width:'+f+'%"></b></i>'+f+'%</span>':'<span class="rt">'+(P.pours?'despejado '+P.pours+'×':'tanque vazio?')+'</span>';rows.push(['fuel',f>=FUELNEED,'Encher o tanque',pips])}
@@ -63,12 +65,11 @@ function setObj(){
   for(const r of rows)if(!P.objNew[r[0]])P.objNew[r[0]]=P.objInit?performance.now():1;P.objInit=true;
   const title=go?'Tudo pronto. Entre no carro e fuja!':!rows.length?'Descubra o que houve com o carro':'Conserte o carro e fuja da serra';
   let h=rows.map(([id,d,lb,rt])=>'<div class="mr'+(d?' done':'')+(performance.now()-(P.objNew[id]||0)<2400?' new':'')+'"><span class="bx">'+(d?'✓':'')+'</span><span class="ml">'+lb+'</span>'+rt+'</div>').join('');
-  if(!rows.length)h='<div class="mr unk"><span class="bx">?</span><span class="ml">O motor morreu do nada</span></div><div class="hint">Tente dar partida ou olhe debaixo do capô.</div>';
-  else if(unk&&!go)h+='<div class="mr unk"><span class="bx">?</span><span class="ml">Pode haver mais algum problema…</span></div>';
+  if(!rows.length)h='<div class="mr unk"><span class="bx">?</span><span class="ml">O motor morreu do nada</span></div>';
+  missionNews(rows,go);
   $('mtit').textContent=title;if($('obj').dataset.h!==h){$('obj').dataset.h=h;$('obj').innerHTML=h;if(/ new"/.test(h))setTimeout(setObj,2500)}document.querySelector('#hud .mc').classList.toggle('go',go);
   $('mchips').innerHTML=(P.can?'<span>Nas mãos: '+(P.canP?canName(P.canP).toLowerCase():'gasolina')+'</span>':'')+(P.batCar?'<span>Nas mãos: bateria</span>':'')+(P.ammo&&!P.gun?'<span>Balas de prata: '+P.ammo+'</span>':'')+(P.key?'<span>Chavinha</span>':'')+(P.axe?'<span>Machado</span>':'');
-  $('sub').textContent=(P.gun?'Espingarda · balas: '+P.ammo:(P.ammo?'Desarmado · balas de prata no bolso: '+P.ammo:'Desarmado'))+(P.rocks?' · pedras: '+P.rocks:'')+(P.meds?' · curativos: '+P.meds:'');
+  $('sub').textContent=['Pedras: '+(P.rocks||0),P.meds?'curativos: '+P.meds:'',P.spray?'spray: '+P.spray:''].filter(Boolean).join(' · ');
   
   
 }
-function relPan(x,z){const dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz)||1;return(dx/d)*Math.cos(P.yaw)+(dz/d)*(-Math.sin(P.yaw))}

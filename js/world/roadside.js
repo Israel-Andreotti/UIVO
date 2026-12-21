@@ -9,7 +9,7 @@
  solid(tx,tz,4.8,3.2,false);CLEAR.push({x:tx,z:tz,hw:3,hd:2.4})}
 /* postes de luz mortos ao longo da estrada, com fios caídos */
 {const wireM=new THREE.LineBasicMaterial({color:0x111111}),poles=[];
- for(let x=-42;x<=42;x+=13){const z=ROADZ+3.7,xx=x+rand(-1,1);if(nearPath(xx,z,1.4)||Math.hypot(xx-CARX,z-ROADZ)<4||CLEAR.some(c=>Math.abs(xx-c.x)<c.hw+.3&&Math.abs(z-c.z)<c.hd+.3))continue;
+ for(let x=-(MAPR-14);x<=MAPR-14;x+=13){const z=ROADZ+3.7,xx=x+rand(-1,1);if(nearPath(xx,z,1.4)||Math.hypot(xx-CARX,z-ROADZ)<4||CLEAR.some(c=>Math.abs(xx-c.x)<c.hw+.3&&Math.abs(z-c.z)<c.hd+.3))continue;
    const g=groundY(xx,z),lean=Math.random()<.25?rand(.06,.14):rand(-.03,.03),pg=new THREE.Group();pg.position.set(xx,g,z);pg.rotation.z=lean;scene.add(pg);
    const pl=new THREE.Mesh(new THREE.CylinderGeometry(.1,.14,7.5,7),MAT.dwood);pl.position.y=3.75;pg.add(pl);const cr=new THREE.Mesh(new THREE.BoxGeometry(1.6,.12,.12),MAT.dwood);cr.position.y=7;pg.add(cr);
    for(const s of[-.65,0,.65]){const ins=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.14,6),MAT.white);ins.position.set(s,7.12,0);pg.add(ins)}

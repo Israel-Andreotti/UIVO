@@ -7,7 +7,7 @@ const canTake=k=>{slotsSync();return P.slots.includes(k)||P.slots.length<SLOTN};
 const SELS=()=>{slotsSync();return P.slots.length?P.slots:['gun']};
 const selOk=k=>k==='light'||(k==='gun'&&P.gun)||(k==='rock'&&P.rocks)||(k==='med'&&P.meds)||(k==='spray'&&P.spray)||(k==='cell'&&P.cells);
 function useSel(){const k=P.sel||'gun';
-  if(!selOk(k)){tip(k==='gun'?'Você ainda não tem a espingarda.':k==='rock'?'Sem pedras. Procure perto da estrada e da sua cabana.':k==='spray'?'Sem spray de urso. Procure nas gavetas e caixas.':k==='cell'?'Sem pilhas reserva. Procure nas gavetas e armários.':'Sem curativos. Procure nos armários.',2);return}
+  if(!selOk(k)){tip(k==='gun'?'Mãos vazias. Pegue pedras, spray ou curativos para usar aqui.':k==='rock'?'Sem pedras. Procure no chão, perto da estrada e das casas.':k==='spray'?'Sem spray de urso. Procure nas gavetas e caixas.':k==='cell'?'Sem pilhas reserva. Procure nas gavetas e armários.':'Sem curativos. Procure nos armários.',2);return}
   if(k==='gun')shoot();else if(k==='light')toggleLight();else if(k==='rock')throwRock();else if(k==='med')startHeal();else if(k==='spray')useSpray();else if(k==='cell')useCell()}
 function useCell(){if(!P.cells){tip('Sem pilhas reserva.',1.6);return}if(P.batt>=97){tip('A lanterna já está com carga cheia.',1.8);return}
   P.cells--;P.batt=100;burst('highpass',2400,.06,.2,0);setTimeout(()=>burst('highpass',1800,.05,.25,0),220);tip('Pilha trocada',1.6);setObj()}

@@ -16,7 +16,7 @@ function decorWing(B,i,kind){const w=B.wings[i],b=B.base,x0=w.x-w.w/2,x1=w.x+w.w
   const book=(x,y,z)=>{for(let k=0;k<3;k++)bx(.05,.2+rand(0,.05),.15,M([0x5a1a14,0x1a2a4a,0x2a3a1a][k]),x-.06+k*.06,y+.11,z)};
   if(kind==='storage'){const[a,c]=OC;shelf(a[0],a[1],[jar,jar,tin]);
     for(let k=0;k<4;k++){const s=new THREE.Mesh(new THREE.SphereGeometry(.28,8,6),M(0x7a6a4a,TEX.cloth));s.scale.set(1,.75,.8);s.position.set(c[0]+rand(-.25,.25),b+.22+(k>2?.35:0),c[1]+rand(-.25,.25));scene.add(s)}solid(c[0],c[1],.9,.9,false);
-    for(const o of[-.55,.55]){const pe=bx(OW.ax==='x'?.7:.02,.9,OW.ax==='x'?.02:.7,M(0x4a3424,TEX.fur),OW.x+(OW.ax==='x'?o:0),b+1.5,OW.z+(OW.ax==='z'?o:0))}
+    for(const o of[-.55,.55]){bx(OW.ax==='x'?.7:.02,.9,OW.ax==='x'?.02:.7,M(0x4a3424,TEX.fur),OW.x+(OW.ax==='x'?o:0),b+1.5,OW.z+(OW.ax==='z'?o:0))}
     const tr=new THREE.Mesh(new THREE.TorusGeometry(.22,.025,6,16),metal);tr.rotation.x=Math.PI/2;tr.position.set(IC[0][0],b+.03,IC[0][1]);scene.add(tr);
     for(let k=0;k<5;k++){const l=cy(.08,.6,M(0x3a2a1c,TEX.bark),IC[1][0]+rand(-.15,.15),b+.08+(k>2?.16:0),IC[1][1]+(k%3-1)*.17);l.rotation.z=Math.PI/2}}
   if(kind==='sacristy'){const[a,c]=OC;bx(.9,.06,.55,wood,a[0],b+.78,a[1]);for(const sx of[-.38,.38])for(const sz of[-.22,.22])bx(.05,.75,.05,dark,a[0]+sx,b+.38,a[1]+sz);solid(a[0],a[1],.95,.6,false);

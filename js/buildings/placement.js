@@ -11,7 +11,6 @@ function floorAt(x,z,feet){let g=groundAt(x,z);
     if(p.ramp){const c=p.ramp==='x'?x:z;y=lerp(p.ya,p.yb,clamp((c-p.a)/(p.b-p.a),0,1))}
     if(y<=feet+.55&&y>g)g=y}
   return g}
-const inCab=(x,z)=>inB(x,z)>=0;
 const mark=()=>({c:scene.children.length,s:SOLIDS.length,cl:CLOSETS.length,h:HAY.length,o:OCC.length,w:WINS.length,d:DOORS.length,g:NAVGAPS.length});
 function relocate(m,B,nx,nz,flip){
   const ox=B.x,oz=B.z,dx=nx-ox,dz=nz-oz,nb=baseAt(nx,nz,B.w,B.d),dy=nb-B.base;
@@ -19,10 +18,10 @@ function relocate(m,B,nx,nz,flip){
   const mv=o=>{const[x,z]=F(o.x,o.z);o.x=x+dx;o.z=z+dz};
   for(let i=m.c;i<scene.children.length;i++){const o=scene.children[i],[x,z]=F(o.position.x,o.position.z);
     o.position.set(x+dx,o.position.y+dy,z+dz);if(flip)o.quaternion.premultiply(qf)}
-  const done=new Set(),sh=o=>{if(done.has(o))return;done.add(o);mv(o)};
+  const done=new Set(),sh=o=>{if(done.has(o))return;done.add(o);mv(o);if(o.rt!==undefined)o.rt+=dy};
   for(let i=m.s;i<SOLIDS.length;i++)sh(SOLIDS[i]);
   for(let i=m.o;i<OCC.length;i++)sh(OCC[i]);
-  for(let i=m.w;i<WINS.length;i++){mv(WINS[i]);sh(WINS[i].occ);if(flip){WINS[i].nx=-WINS[i].nx;WINS[i].nz=-WINS[i].nz}}
+  for(let i=m.w;i<WINS.length;i++){mv(WINS[i]);if(WINS[i].wy!==undefined)WINS[i].wy+=dy;sh(WINS[i].occ);if(flip){WINS[i].nx=-WINS[i].nx;WINS[i].nz=-WINS[i].nz}}
   for(let i=m.g;i<NAVGAPS.length;i++)mv(NAVGAPS[i]);
   for(let i=m.d;i<DOORS.length;i++){mv(DOORS[i]);if(flip){DOORS[i].nx=-DOORS[i].nx;DOORS[i].nz=-DOORS[i].nz}sh(DOORS[i].box);for(const o of DOORS[i].obox)sh(o)}
   for(let i=m.cl;i<CLOSETS.length;i++){const c=CLOSETS[i];mv(c);c.base+=dy;if(flip){c.dir=-c.dir;c.yaw=c.dir<0?0:Math.PI}}

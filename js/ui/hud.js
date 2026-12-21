@@ -57,7 +57,6 @@ const escReady=()=>P.fuel>=FUELNEED&&P.batIn&&TREEX.cleared;
 function setObj(){
   const f=Math.min(P.fuel,FUELNEED),ok=v=>v?'✔':'✘';
   const K=P.know||{},parts=[];if(K.bat||P.batIn)parts.push('Bateria '+ok(P.batIn));if(K.tree||TREEX.cleared)parts.push('Estrada '+ok(TREEX.cleared));
-  const unk=!(K.fuel&&(K.bat||P.batIn)&&(K.tree||TREEX.cleared));
   /* cartão de missão: título conforme a fase, itens descobertos como checklist e o que está nas mãos */
   const go=escReady(),rows=[];P.objNew=P.objNew||{};
   if(K.fuel){const pips=P.batIn?'<span class="rt"><i class="fbar"><b style="width:'+f+'%"></b></i>'+f+'%</span>':'<span class="rt">'+(P.pours?'despejado '+P.pours+'×':'tanque vazio?')+'</span>';rows.push(['fuel',f>=FUELNEED,'Encher o tanque',pips])}
@@ -67,7 +66,6 @@ function setObj(){
   const title=go?'Tudo pronto. Entre no carro e fuja!':!rows.length?'Descubra o que houve com o carro':'Conserte o carro e fuja da serra';
   let h=rows.map(([id,d,lb,rt])=>'<div class="mr'+(d?' done':'')+(performance.now()-(P.objNew[id]||0)<2400?' new':'')+'"><span class="bx">'+(d?'✓':'')+'</span><span class="ml">'+lb+'</span>'+rt+'</div>').join('');
   if(!rows.length)h='<div class="mr unk"><span class="bx">?</span><span class="ml">O motor morreu do nada</span></div>';
-  else if(unk&&!go)h+='<div class="mr unk"><span class="bx">?</span><span class="ml">Pode haver mais algum problema…</span></div>';
   missionNews(rows,go);
   $('mtit').textContent=title;if($('obj').dataset.h!==h){$('obj').dataset.h=h;$('obj').innerHTML=h;if(/ new"/.test(h))setTimeout(setObj,2500)}document.querySelector('#hud .mc').classList.toggle('go',go);
   $('mchips').innerHTML=(P.can?'<span>Nas mãos: '+(P.canP?canName(P.canP).toLowerCase():'gasolina')+'</span>':'')+(P.batCar?'<span>Nas mãos: bateria</span>':'')+(P.ammo&&!P.gun?'<span>Balas de prata: '+P.ammo+'</span>':'')+(P.key?'<span>Chavinha</span>':'')+(P.axe?'<span>Machado</span>':'');

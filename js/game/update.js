@@ -136,6 +136,8 @@ function update(dt){
   if(Wo.huntCue&&Wo.grace<=0&&state==='play'&&Wo.state!=='dead'){Wo.huntCue=false;{const a=Math.atan2(Wo.z-P.z,Wo.x-P.x),hp={x:P.x+Math.cos(a)*14,y:3,z:P.z+Math.sin(a)*14,ref:30};howl(.6,hp);setTimeout(()=>howl(.2,{...hp,x:P.x-Math.cos(a)*30,z:P.z-Math.sin(a)*30}),900);reactHowl(.6,false)}shake=Math.max(shake,.2);say('Um uivo corta a floresta',2);think('hunt'+(P.deaths||0),'Esse uivo... ele começou a caçar.',3)}Wo.atkCd=Math.max(0,(Wo.atkCd||0)-dt);
   if(Wo.state!=='chase'&&time-P.lastHit>8)P.hp=Math.min(100,P.hp+dt*3);
   let spd=0,tx=Wo.target.x,tz=Wo.target.z;
+  /* VELOCIDADES DELE (m/s). Para comparar, você: agachado 1,8 · andando 3,4 · correndo 7,6.
+     ronda 3,3 · indo embora 3,6 · voltando para a sua região 4 · investigando 4,3 · correndo até um barulho 5,8 · perseguindo 5,1 (+ aggro) */
   const aggro=P.bullets*.22+Math.min(.9,(P.deaths||0)*.25)+(isLate()?.6:0);
   if(Wo.state==='dead'){
     Wo.dieT+=dt;const k=Math.min(1,Wo.dieT/1.1);W.root.rotation.x=-k*Math.PI/2*.95;W.eyeL.intensity=.7*(1-k);
@@ -184,9 +186,9 @@ function update(dt){
         if(d<1.6&&Math.abs(P.y-(Wo.y||0))<1.3&&state==='play'&&!P.hidden&&Wo.atkCd<=0&&!OCC.some(w=>segBox(Wo.x,Wo.z,P.x,P.z,w))){hurt(34);if(state!=='play')return}
       }else if(Wo.state==='investigate'){
         if(Wo.siege){if(P.bi!==BUILDS.indexOf(Wo.siege)||inB(Wo.x,Wo.z)===P.bi)Wo.siege=null;else{Wo.target={x:Wo.siege.x,z:Wo.siege.z};Wo.sniffSum=0;Wo.bored=0;Wo.search=0}}
-        spd=(3.4+aggro*.5)*1.1;
+        spd=4.3+aggro*.55;
         /* ouviu algo: vai correndo até perto do barulho e só então diminui para farejar */
-        if(Wo.rush){if(Math.hypot(tx-Wo.x,tz-Wo.z)>5)spd=5.4+aggro*.5;else Wo.rush=false}
+        if(Wo.rush){if(Math.hypot(tx-Wo.x,tz-Wo.z)>5)spd=5.8+aggro*.5;else Wo.rush=false}
         const smax=Wo.circle?5:2.6;
         if(Math.hypot(tx-Wo.x,tz-Wo.z)<(Wo.circle?1.2:2)){spd=0;Wo.search+=dt;
           if(Wo.circle){Wo.scrT=(Wo.scrT||0)-dt;if(Wo.scrT<=0){Wo.scrT=rand(.9,1.4);scratch(WP(3,1));if(P.bi===BUILDS.indexOf(Wo.circle))think('scratch','Ele tá arranhando a parede... do lado de fora.',3)}}
@@ -198,7 +200,7 @@ function update(dt){
             else{Wo.state='wander';Wo.circle=null;Wo.leaveT=P.hidden?14:6;Wo.target=randPoint(P.hidden)}}}
       }else if(Wo.state==='hunt'){const h=huntStep(dt,aggro);spd=h.spd;tx=h.tx;tz=h.tz
       }else if(Wo.state==='lurk'){
-        const arr=Math.hypot(tx-Wo.x,tz-Wo.z)<1.1;spd=arr?0:3.3;Wo.lurkT-=dt;
+        const arr=Math.hypot(tx-Wo.x,tz-Wo.z)<1.1;spd=arr?0:4;Wo.lurkT-=dt;
         if(arr){Wo.path=null;tx=Wo.lurkB.door.x;tz=Wo.lurkB.fz;Wo.lgT=(Wo.lgT||0)-dt;if(Wo.lgT<=0){Wo.lgT=rand(3,5);sniff(.5,WP(2,1.2))}}
         if(Wo.lurkT<=0||P.bi!==BUILDS.indexOf(Wo.lurkB)){
           /* casa trancada não é esconderijo eterno: cansado de esperar, ele tenta arrombar */
@@ -211,15 +213,15 @@ function update(dt){
         spd=0;Wo.path=null;tx=P.x;tz=P.z;Wo.watchT-=dt;
         if(Wo.watchT<=0||d<9){Wo.state=d<9?'investigate':'wander';Wo.target=d<9?{x:P.x,z:P.z}:randPoint(true);Wo.leaveT=6;Wo.search=0}
       }else{
-        spd=((Wo.leaveT>0?2.6:1.9)+aggro*.4)*1.1;
+        spd=(Wo.leaveT>0?3.6:3.3)+aggro*.44;
         /* de vez em quando dispara numa corrida curta para outro ponto */
         Wo.dashCd=(Wo.dashCd===undefined?rand(10,20):Wo.dashCd)-dt;
         if(Wo.dashCd<=0&&!(Wo.dashT>0)&&!Wo.leash){Wo.dashCd=rand(14,30);Wo.dashT=rand(2,3.5);Wo.target=randPoint(false);Wo.path=null}
-        if(Wo.dashT>0){Wo.dashT-=dt;spd=5.6}
+        if(Wo.dashT>0){Wo.dashT-=dt;spd=6}
         /* coleira: longe demais -> vai para a região do jogador; perto -> ronda em volta dele */
         const L=leashLen();Wo.leashT=(Wo.leashT||0)-dt;
         if(d>L&&Wo.leashT<=0&&!(Wo.dashT>0)){Wo.leashT=rand(6,10);Wo.leash=true;Wo.target=leashPoint(L);Wo.path=null}
-        if(Wo.leash&&d>L)spd=Math.max(spd,3.2+aggro*.5);
+        if(Wo.leash&&d>L)spd=Math.max(spd,4+aggro*.5);
         if(Math.hypot(tx-Wo.x,tz-Wo.z)<2){if(Wo.leash&&d<L*1.3){Wo.target=leashPoint(L);if(d<30&&Math.random()<.5)sniff(.4,WP(2,1.3))}else{Wo.leash=false;Wo.target=randPoint()}}
         Wo.watchCd=(Wo.watchCd===undefined?20:Wo.watchCd)-dt;Wo.circleCd=(Wo.circleCd===undefined?15:Wo.circleCd)-dt;
         const pb=P.bi>=0?BUILDS[P.bi]:null;

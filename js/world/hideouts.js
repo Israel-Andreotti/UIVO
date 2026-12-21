@@ -35,6 +35,14 @@ function wreck(x,z,dir){const gy=groundY(x,z);
   solid(x,z,1.9,4.6,true);
   const dmy=[new THREE.Group(),new THREE.Group()];dmy.forEach(o=>g.add(o));
   CLOSETS.push({x,z,base:gy+.35,label:'carro abandonado',dir,yaw:dir<0?0:Math.PI,leaves:dmy,openT:0,eye:.85,exit:2.8,tx:x-1.05,tz:z});HIDES.push({x,z})}
+/* nenhum ponto livre ao lado da trilha: procura um que só esteja bloqueado por árvores (no máximo duas) e as derruba.
+   Sem isso, a mata densa engolia parte dos esconderijos. O ponto escolhido fica em CF. */
+let CF=null;
+function clearFor(px,pz,uz,ux,o0,o1,r){let best=null;
+  for(let k=0;k<24;k++){const s=Math.random()<.5?-1:1,o=rand(o0,o1),x=px-uz*o*s,z=pz+ux*o*s,blk=near(x,z).filter(t=>Math.hypot(t.x-x,t.z-z)<t.r+r+.4);
+    if(blk.length>2||blk.some(t=>t.rock||t.sap||!trees.includes(t)))continue;
+    const tmp=blk.map(t=>(dropTree(t),t)),ok=okSpot(x,z,r);tmp.forEach(addTree);if(ok&&(!best||blk.length<best.blk.length))best={x,z,blk}}
+  if(!best)return false;best.blk.forEach(dropTree);CF=best;return true}
 /* anda pelas trilhas colocando um esconderijo a cada ~17 m, alternando moitas e troncos */
 let kind=0;
 const along=(pts,off0,off1,logEvery)=>{let acc=rand(6,12);
@@ -43,11 +51,14 @@ const along=(pts,off0,off1,logEvery)=>{let acc=rand(6,12);
     while(acc<=L-t){t+=acc;acc=rand(15,19);const px=ax+ux*t,pz=az+uz*t;
       for(let k=0;k<30;k++){const s=Math.random()<.5?-1:1,o=rand(off0,off1),x=px-uz*o*s,z=pz+ux*o*s;
         const log=logEvery&&kind%logEvery===logEvery-1;
-        if(!okSpot(x,z,log?1.8:1.6))continue;
+        if(!okSpot(x,z,log?1.8:1.6)){if(k<29||!clearFor(px,pz,uz,ux,off0,off1,log?1.8:1.6))continue;x=CF.x;z=CF.z;CF=null}
         if(log)hollowLog(x,z,Math.random()<.5?-1:1);else{bushClump(x,z);HIDES.push({x,z})}
         kind++;break}}
     acc-=L-t}};
 for(const pts of TRAILPTS)along(pts,2.6,4.2,3);
 along([{x:-(MAPR-10),z:ROADZ},{x:MAPR-10,z:ROADZ}],5,7,4);
-for(const[x0,s]of[[-52*WS/2,1],[30*WS/2,-1],[75*WS/2,1]]){for(let k=0;k<40;k++){const x=x0+rand(-12,12),z=ROADZ+s*rand(4.6,5.4);if(okSpot(x,z,2.4)){wreck(x,z,Math.random()<.5?-1:1);break}}}
+for(const[x0,s]of[[-52*WS/2,1],[30*WS/2,-1],[75*WS/2,1]]){let put=false;for(let k=0;k<40&&!put;k++){const x=x0+rand(-12,12),z=ROADZ+s*rand(4.6,5.4);if(okSpot(x,z,2.4)){wreck(x,z,Math.random()<.5?-1:1);put=true}}
+  /* margem tomada pelo mato: derruba até três árvores para o carro caber */
+  for(let k=0;k<30&&!put;k++){const x=x0+rand(-12,12),z=ROADZ+s*rand(4.6,5.4),blk=near(x,z).filter(t=>Math.hypot(t.x-x,t.z-z)<t.r+2.8);
+    if(blk.length>3||blk.some(t=>t.rock||t.sap||!trees.includes(t)))continue;blk.forEach(dropTree);if(okSpot(x,z,2.4)){wreck(x,z,Math.random()<.5?-1:1);put=true}else blk.forEach(addTree)}}
 }

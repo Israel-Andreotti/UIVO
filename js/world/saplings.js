@@ -1,5 +1,6 @@
 /* pinheiros novos: enchem a mata na altura dos olhos. Vêm depois das moitas e troncos, para não tomar o lugar dos esconderijos,
    e antes da grade de navegação, porque o tronquinho também barra o lobo */
+plantTrees();
 {
 const tg=new THREE.CylinderGeometry(.5,1,1,5);tg.translate(0,.5,0);const cg=new THREE.ConeGeometry(1,1,7);cg.translate(0,.5,0);
 const tm=new THREE.MeshLambertMaterial({color:0x2a2018,map:TEX.bark}),cm=new THREE.MeshLambertMaterial({color:0x183023,map:TEX.needles});

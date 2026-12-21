@@ -41,7 +41,7 @@ const along=(pts,off0,off1,logEvery)=>{let acc=rand(6,12);
   for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],ax=a.x??a[0],az=a.z??a[1],bx=b.x??b[0],bz=b.z??b[1],L=Math.hypot(bx-ax,bz-az);if(!L)continue;
     const ux=(bx-ax)/L,uz=(bz-az)/L;let t=0;
     while(acc<=L-t){t+=acc;acc=rand(15,19);const px=ax+ux*t,pz=az+uz*t;
-      for(let k=0;k<10;k++){const s=Math.random()<.5?-1:1,o=rand(off0,off1),x=px-uz*o*s,z=pz+ux*o*s;
+      for(let k=0;k<30;k++){const s=Math.random()<.5?-1:1,o=rand(off0,off1),x=px-uz*o*s,z=pz+ux*o*s;
         const log=logEvery&&kind%logEvery===logEvery-1;
         if(!okSpot(x,z,log?1.8:1.6))continue;
         if(log)hollowLog(x,z,Math.random()<.5?-1:1);else{bushClump(x,z);HIDES.push({x,z})}

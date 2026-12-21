@@ -27,7 +27,7 @@ function paperLayer(S){
   /* morros na borda do vale: tracinhos de relevo */
   for(let a=0;a<6.28;a+=.045){const rr=MAPR*k*r(.97,1.03),l=r(6,13)*u;x.strokeStyle=ink+'.45)';x.lineWidth=1.3*u;x.beginPath();x.moveTo(S/2+Math.cos(a)*rr,S/2+Math.sin(a)*rr);x.lineTo(S/2+Math.cos(a)*(rr+l),S/2+Math.sin(a)*(rr+l));x.stroke()}
   /* árvores: tufos de tinta */
-  for(const t of trees){if(Math.hypot(t.x,t.z)>MAPR-2||R()<.35)continue;const tx=X(t.x),tz=Z(t.z),s=r(2.2,3.6)*u;x.strokeStyle=ink+'.32)';x.lineWidth=1*u;x.beginPath();x.moveTo(tx-s,tz+s*.6);x.lineTo(tx,tz-s);x.lineTo(tx+s,tz+s*.6);x.stroke()}
+  for(const t of trees){if(Math.hypot(t.x,t.z)>MAPR-2||R()<.62)continue;const tx=X(t.x),tz=Z(t.z),s=r(2.2,3.6)*u;x.strokeStyle=ink+'.32)';x.lineWidth=1*u;x.beginPath();x.moveTo(tx-s,tz+s*.6);x.lineTo(tx,tz-s);x.lineTo(tx+s,tz+s*.6);x.stroke()}
   /* milharal: hachura */
   rect(X(CORN.x0),Z(CORN.z0),(CORN.x1-CORN.x0)*k,(CORN.z1-CORN.z0)*k,1.2*u,false);x.save();x.beginPath();x.rect(X(CORN.x0),Z(CORN.z0),(CORN.x1-CORN.x0)*k,(CORN.z1-CORN.z0)*k);x.clip();
   x.strokeStyle='rgba(90,80,30,.45)';x.lineWidth=1*u;for(let yy=Z(CORN.z0);yy<Z(CORN.z1);yy+=3.5*u){x.beginPath();x.moveTo(X(CORN.x0),yy);x.lineTo(X(CORN.x1),yy+r(-1,1)*u);x.stroke()}x.restore();

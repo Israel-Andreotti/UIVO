@@ -33,8 +33,7 @@ function nearestInteract(){
   for(const c of CLOSETS)con('closet',c,c.tx??c.x,c.tz??c.z,2,c.base,[.2,2.1],.7);
   return best;
 }
-const interText=n=>n.kind==='fuel'?(P.can?'abastecer o carro':'tampa do tanque'):n.kind==='hood'?(HOOD.open?(P.batCar?'instalar a bateria':'fechar o capô'):'abrir o capô'):n.kind==='car'?(escReady()?'entrar no carro e fugir':P.batCar?'':'tentar dar partida'):n.kind==='item'?(n.o.type==='note'?'ler o bilhete':'pegar '+itemName(n.o)):n.kind==='door'?(n.o.broken?'escorar a porta':(n.o.open?'fechar a porta':'abrir a porta')):n.kind==='win'?(n.o.open?'fechar a janela  ·  Espaço: pular por ela':'abrir a janela'):n.kind==='cont'?(n.o.locked?(P.key?'destrancar ':'trancado: ')+n.o.label:(n.o.open?'fechar ':'abrir ')+n.o.label):n.kind==='tree'?(P.axe?'cortar a árvore com o machado':'a árvore bloqueia a estrada'):n.kind==='car'&&P.batCar?'instalar a bateria':'entrar no '+n.o.label;
-const interBtn=n=>n.kind==='fuel'?'TANQUE':n.kind==='hood'?'CAPÔ':n.kind==='car'?(escReady()?'FUGIR':'PAR&shy;TIDA'):n.kind==='item'?(n.o.type==='note'?'LER':'PEGAR'):n.kind==='door'?(n.o.broken?'ESCO&shy;RAR':'PORTA'):n.kind==='win'?'JANELA':n.kind==='cont'?'ABRIR':'ESCON&shy;DER';
+const interText=n=>n.kind==='fuel'?(P.can?'abastecer o carro':'tampa do tanque'):n.kind==='hood'?(HOOD.open?(P.batCar?'instalar a bateria':'fechar o capô'):'abrir o capô'):n.kind==='car'?(escReady()?'entrar no carro e fugir':P.batCar?'':'tentar dar partida'):n.kind==='item'?(n.o.type==='note'?'ler o bilhete':'pegar '+itemName(n.o)):n.kind==='door'?(n.o.broken?'escorar a porta':(n.o.open?'fechar a porta':'abrir a porta')):n.kind==='win'?(n.o.bar==='ok'?'janela pregada com tábuas':n.o.open?'fechar a janela  ·  Espaço: pular por ela':'abrir a janela'):n.kind==='cont'?(n.o.locked?(P.key?'destrancar ':'trancado: ')+n.o.label:(n.o.open?'fechar ':'abrir ')+n.o.label):n.kind==='tree'?(P.axe?'cortar a árvore com o machado':'a árvore bloqueia a estrada'):n.kind==='car'&&P.batCar?'instalar a bateria':'entrar no '+n.o.label;
 function setLeaf(o,on){const i=SOLIDS.indexOf(o);if(on&&i<0)SOLIDS.push(o);if(!on&&i>=0)SOLIDS.splice(i,1)}
 function setBlock(o,on){const i=SOLIDS.indexOf(o);if(on&&i<0)SOLIDS.push(o);if(!on&&i>=0)SOLIDS.splice(i,1);
   const j=OCC.indexOf(o);if(on&&j<0)OCC.push(o);if(!on&&j>=0)OCC.splice(j,1)}
@@ -55,7 +54,7 @@ function act(){
   const n=nearestInteract();if(!n)return;
   if(n.kind==='item'){takeItem(n.o);return}
   if(n.kind==='door'){if(n.o.broken){P.prop=.001;P.propD=n.o;P.crouch=false;tip('Escorando a porta...',1);return}toggleDoor(n.o);return}
-  if(n.kind==='win'){toggleWin(n.o);return}
+  if(n.kind==='win'){if(n.o.bar==='ok'){tip('As tábuas não cedem.',1.6);thud(130,.2,{x:n.o.x,y:1.5,z:n.o.z,ref:2},.06);return}toggleWin(n.o);return}
   if(n.kind==='cont'&&n.o.locked){if(!P.key){burst('bandpass',1600,.15,.08,{x:n.o.x,y:n.o.y0+1,z:n.o.z,ref:2});P.know.lock=true;think('lock0','Trancado com cadeado. Deve ter uma chave por aí.',3);return}
     n.o.locked=false;if(n.o.pad)n.o.pad.visible=false;burst('highpass',2500,.2,.1,0);think('lock1','A chave serviu!',2)}
   if(n.kind==='cont'){const c=n.o;c.open=!c.open;const pos={x:c.x,y:c.y0+.6,z:c.z,ref:2};

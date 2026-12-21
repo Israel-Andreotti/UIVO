@@ -47,7 +47,7 @@ function updateHUD(nearX){
     else if(P.closet&&SNIFF==='peek'){t=back&&P.hold?'não se mexa...':back?'prenda a respiração':P.hold?'recue da porta':'recue e prenda a respiração';k=back?'Espaço':P.hold?'S':'S + Espaço'}
     else if(SNIFF==='near'&&P.sus<.4&&!P.hold){t='ele está por perto: fique quieto e poupe o ar';k=''}
     else{t=P.hold?'segurando a respiração...':'ele está farejando: segure para prender a respiração';k='Espaço'}}
-  else if(P.closet){t='sair do '+P.cl.label}else if(nearX&&interText(nearX)){t=interText(nearX)}
+  else if(P.closet){t='sair do '+P.cl.label}else if(nearX&&interText(nearX)){t=interText(nearX);if(nearX.kind==='win'&&nearX.o.bar==='ok')k=''}
   /* dicas dos itens na mão: curativo com E quando estiver ferido, pilha com R quando a lanterna estiver fraca */
   else if(P.sel==='med'&&P.meds&&P.hp<100){t='fazer o curativo'}
   else if(P.cells&&P.batt<97&&(P.sel==='cell'||P.batt<25)){t='trocar a pilha da lanterna';k='R'}

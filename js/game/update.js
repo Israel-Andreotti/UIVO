@@ -57,7 +57,7 @@ function update(dt){
       for(const c of CEILS)if(P.x>c.x0&&P.x<c.x1&&P.z>c.z0&&P.z<c.z1&&P.y<c.y-1.2&&P.y+P.h+.08>c.y){P.y=c.y-P.h-.08;if(P.vy>0)P.vy=0}if(P.y<=fl){if(P.vy<-6)thud(70,.3,0,.12);P.landV=Math.min(.32,Math.max(P.landV||0,-P.vy*.035));P.y=fl;P.vy=0;P.onG=true}}
     if(P.y<fl-.6)P.y=fl}
   /* hiding prompts */
-  const nearX=nearestInteract();
+  const nearX=nearestInteract();if(nearX&&nearX.kind==='win'&&nearX.o.bar)barThought(nearX.o);
   const nxKey=nearX?nearX.kind+interText(nearX):'';
   P.nxKey=nxKey;
   if(inBush&&!P.crouch&&time-P.bushTip>25){P.bushTip=time;tip(isTouch?'Toque em AGACHAR para se esconder na moita':'Aperte C para se agachar na moita',3)}

@@ -19,8 +19,7 @@ function respawn(){
 function reset(){respawnReset();
   Object.assign(P,{x:CARX-.9,z:ROADZ-2.05,y:groundAt(CARX-.9,ROADZ-2.05),vy:0,onG:true,yaw:-Math.PI/2,pitch:0,stam:100,batt:100,light:true,run:false,exh:false,bullets:0,ammo:0,
     crouch:false,closet:false,hidden:false,breath:100,hold:false,holdBtn:false,sus:0,gaspLock:0,h:1.7,gun:false,recoil:0,bi:-1,seen:{},cl:null,hp:100,lastHit:-99,nearIt:null,fuel:0,pours:0,cells:0,can:false,refuel:0,deaths:0,canP:null,batP:null,slots:[],sel:'gun'});
-  for(const d of DOORS){d.open=true;d.broken=false;d.hp=5;setBlock(d.box,false);for(const o of d.obox)setLeaf(o,true)}
-  for(const w of WINS){w.open=true;const j=OCC.indexOf(w.occ);if(j>=0)OCC.splice(j,1)}
+  resetOpenings();
   WALLGUN.visible=false;gunLight.intensity=0;fpGun.visible=false;fpCan.visible=false;fpBottle.visible=false;
   CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);stopEngine();stopFuel();for(const k in talkSeen)delete talkSeen[k];talkQ.length=0;$('talk').style.display='none';P.know={};P.spot=[];P.reminded={};P.objNew={};P.objInit=false;P.mseen={};missionClear();P.startT=-9;P.install=0;batUIHide();HOOD.open=false;HOOD.t=0;fuelUIHide();
   

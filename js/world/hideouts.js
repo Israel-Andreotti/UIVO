@@ -4,6 +4,8 @@
 {
 const bg=new THREE.IcosahedronGeometry(1,1),bm=new THREE.MeshLambertMaterial({color:0x1a3322,map:TEX.needles});
 const barkM=new THREE.MeshLambertMaterial({color:0x3a2c20,map:TEX.bark,side:THREE.DoubleSide}),darkM=new THREE.MeshBasicMaterial({color:0x050403});
+/* tronco oco: casca por fora, madeira escura por dentro e anel de madeira apodrecida nas pontas, para a parede ter espessura */
+const logOutM=new THREE.MeshLambertMaterial({color:0x3a2c20,map:TEX.bark}),logInM=new THREE.MeshLambertMaterial({color:0x2a1e14,map:TEX.bark,side:THREE.BackSide}),logCutM=new THREE.MeshLambertMaterial({color:0x33261a,side:THREE.DoubleSide});
 const rustM=new THREE.MeshLambertMaterial({color:0x4a2f22}),glassM=new THREE.MeshLambertMaterial({color:0x0c1014,transparent:true,opacity:.75});
 const HIDES=[];
 const okSpot=(x,z,r)=>Math.hypot(x,z)<MAPR-8&&!nearBuild(x,z,r+1.5)&&Math.abs(z-ROADZ)>3.6+r*.5&&creekNear(x,z).d>CRW+1.5&&Math.hypot(x-CARX,z-ROADZ)>10
@@ -15,10 +17,13 @@ function bushAt(x,z){const g=new THREE.Group();
 function bushClump(x,z){const a=rand(0,6.28);bushAt(x,z);bushAt(x+Math.cos(a)*1.7,z+Math.sin(a)*1.7);if(Math.random()<.5)bushAt(x+Math.cos(a+2)*1.6,z+Math.sin(a+2)*1.6)}
 /* tronco oco deitado ao longo de z; a boca aberta fica do lado "dir" */
 function hollowLog(x,z,dir){const gy=groundY(x,z),L=3.1,R=.72,g=new THREE.Group();g.position.set(x,gy,z);scene.add(g);
-  const cyl=new THREE.Mesh(new THREE.CylinderGeometry(R,R*1.05,L,14,1,true),barkM);cyl.rotation.x=Math.PI/2;cyl.position.y=R*.82;g.add(cyl);
-  const cap=new THREE.Mesh(new THREE.CircleGeometry(R*.98,14),darkM);cap.position.set(0,R*.82,-dir*L/2);cap.rotation.y=dir>0?0:Math.PI;g.add(cap);/* fundo tapado de terra/folhas */
+  const T=.1,cyl=new THREE.Mesh(new THREE.CylinderGeometry(R,R*1.05,L,14,1,true),logOutM);cyl.rotation.x=Math.PI/2;cyl.position.y=R*.82;g.add(cyl);
+  const inn=new THREE.Mesh(new THREE.CylinderGeometry(R-T,R*1.05-T,L,14,1,true),logInM);inn.rotation.x=Math.PI/2;inn.position.y=R*.82;g.add(inn);
+  /* depois de girar, a ponta +L/2 fica em z+ com raio R; a -L/2, em z- com raio R*1,05 */
+  for(const e of[1,-1]){const r=e>0?R:R*1.05,ring=new THREE.Mesh(new THREE.RingGeometry(r-T,r,14),logCutM);ring.position.set(0,R*.82,e*L/2);g.add(ring)}
+  const cap=new THREE.Mesh(new THREE.CircleGeometry(R*.9,14),darkM);cap.position.set(0,R*.82,-dir*(L/2-.03));cap.rotation.y=dir>0?0:Math.PI;g.add(cap);/* fundo tapado de terra/folhas */
   const floor=new THREE.Mesh(new THREE.PlaneGeometry(R*1.5,L),bm);floor.rotation.x=-Math.PI/2;floor.position.y=.14;g.add(floor);
-  for(let i=0;i<3;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,rand(.6,1),5),barkM);s.position.set(rand(-.4,.4),R*1.6,rand(-1,1));s.rotation.set(rand(-.8,.8),0,rand(-.8,.8));g.add(s)}
+  for(let i=0;i<3;i++){const s=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,rand(.6,1),5),barkM);s.position.set(rand(-.3,.3),R*1.82+.3,rand(-1,1));s.rotation.set(rand(-.5,.5),0,rand(-.5,.5));g.add(s)}
   solid(x,z,R*2,L,true);
   const lv=[new THREE.Group(),new THREE.Group()];lv.forEach(o=>g.add(o));
   CLOSETS.push({x,z,base:gy,label:'tronco oco',dir,yaw:dir<0?0:Math.PI,leaves:lv,openT:0,eye:.62,exit:L/2+.7,tx:x,tz:z+dir*(L/2-.2)});HIDES.push({x,z})}
@@ -49,7 +54,7 @@ const along=(pts,off0,off1,logEvery)=>{let acc=rand(6,12);
   for(let i=1;i<pts.length;i++){const[a,b]=[pts[i-1],pts[i]],ax=a.x??a[0],az=a.z??a[1],bx=b.x??b[0],bz=b.z??b[1],L=Math.hypot(bx-ax,bz-az);if(!L)continue;
     const ux=(bx-ax)/L,uz=(bz-az)/L;let t=0;
     while(acc<=L-t){t+=acc;acc=rand(15,19);const px=ax+ux*t,pz=az+uz*t;
-      for(let k=0;k<30;k++){const s=Math.random()<.5?-1:1,o=rand(off0,off1),x=px-uz*o*s,z=pz+ux*o*s;
+      for(let k=0;k<30;k++){const s=Math.random()<.5?-1:1,o=rand(off0,off1);let x=px-uz*o*s,z=pz+ux*o*s;
         const log=logEvery&&kind%logEvery===logEvery-1;
         if(!okSpot(x,z,log?1.8:1.6)){if(k<29||!clearFor(px,pz,uz,ux,off0,off1,log?1.8:1.6))continue;x=CF.x;z=CF.z;CF=null}
         if(log)hollowLog(x,z,Math.random()<.5?-1:1);else{bushClump(x,z);HIDES.push({x,z})}

@@ -134,14 +134,14 @@ const tg2=new THREE.TorusGeometry(.27,.1,10,22),rimG=new THREE.CylinderGeometry(
 for(const x of[-1.35,1.35])for(const z of[-.82,.82]){const t=new THREE.Mesh(tg2,tire);t.position.set(x,.37,z);t.userData.noCast=1;CAR.add(t);
   const r=new THREE.Mesh(rimG,rimM);r.rotation.x=Math.PI/2;r.position.set(x,.37,z);CAR.add(r);const c=new THREE.Mesh(capG,rimM);c.rotation.x=Math.PI/2;c.position.set(x,.37,z+Math.sign(z)*.11);CAR.add(c);
   for(let i=0;i<5;i++){const a=i/5*6.28,n=mk(.03,.03,.02,tire,x+Math.cos(a)*.07,.37+Math.sin(a)*.07,z+Math.sign(z)*.13)}
-  const well=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.16,16,1,true,0,Math.PI),wellM);well.rotation.set(Math.PI/2,0,Math.PI/2);well.position.set(x,.36,z*.93);well.userData.noShadow=1;CAR.add(well)}
+  const well=new THREE.Mesh(new THREE.CylinderGeometry(.47,.47,.16,16,1,true,0,Math.PI),wellM);well.rotation.set(0,Math.PI/2,Math.PI/2);well.position.set(x,.36,z*.93);well.userData.noShadow=1;CAR.add(well)}
 /* faróis redondos com aro cromado e lanternas traseiras */
 const hl=CAR.userData.hl=new THREE.MeshBasicMaterial({color:0xfff4d8}),tl=new THREE.MeshBasicMaterial({color:0x8a0a0a});
 for(const z of[-.62,.62]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.04,18),hl);h.rotation.z=Math.PI/2;h.position.set(2.21,.74,z);/* embutido na frente */CAR.add(h);
   const ri=new THREE.Mesh(new THREE.TorusGeometry(.115,.018,6,18),new THREE.MeshPhongMaterial({color:0x9a9ea2,shininess:60}));ri.rotation.y=Math.PI/2;ri.position.set(2.218,.74,z);CAR.add(ri);
   mk(.03,.06,.16,new THREE.MeshBasicMaterial({color:0xb06010}),2.19,.56,z*1.04);
   mk(.03,.2,.34,tl,-2.205,.78,z);mk(.031,.05,.34,new THREE.MeshBasicMaterial({color:0xddd8cc}),-2.207,.67,z)}
-carLamp.position.set(2.32,.75,0);CAR.add(carLamp);carLamp.castShadow=true;carLamp.shadow.mapSize.set(512,512);carLamp.shadow.camera.near=.3;carLamp.shadow.camera.far=48;carLamp.shadow.bias=-.001;
+carLamp.position.set(2.32,.75,0);CAR.add(carLamp);carLamp.castShadow=true;carLamp.shadow.mapSize.set(1024,1024);carLamp.shadow.camera.near=.5;carLamp.shadow.bias=-.0003;carLamp.shadow.normalBias=.03;
 const tgt=new THREE.Object3D();tgt.position.set(25,-.5,0);CAR.add(tgt);carLamp.target=tgt;
 }
 CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);scene.add(CAR);
@@ -162,4 +162,4 @@ const STREETLAMP=new THREE.SpotLight(0xffb070,2,24,.82,.55,1.25);
  solid(sx,sz,.3,.3,false);CLEAR.push({x:sx,z:sz,hw:.6,hd:.6});
  pole.updateMatrixWorld(true);const lp=new THREE.Vector3(0,6.35,-3.35).applyMatrix4(pole.matrixWorld);
  STREETLAMP.position.copy(lp);STREETLAMP.target.position.set(lp.x+.4,lp.y-7,lp.z+.6);scene.add(STREETLAMP,STREETLAMP.target);
- STREETLAMP.castShadow=true;STREETLAMP.shadow.mapSize.set(512,512);STREETLAMP.shadow.camera.near=.3;STREETLAMP.shadow.camera.far=30;STREETLAMP.shadow.bias=-.001;STREETLAMP.userData.base=STREETLAMP.intensity}
+ STREETLAMP.castShadow=true;STREETLAMP.shadow.mapSize.set(1024,1024);STREETLAMP.shadow.camera.near=1;STREETLAMP.shadow.bias=-.0005;STREETLAMP.shadow.normalBias=.03;STREETLAMP.userData.base=STREETLAMP.intensity}

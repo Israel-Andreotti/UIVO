@@ -337,7 +337,7 @@ function update(dt){
   if((P.nearT=(P.nearT||0)+1)%4===0){const fx=-Math.sin(P.yaw),fz=-Math.cos(P.yaw);P.nearD=3;for(let s=.3;s<3;s+=.25){const qx=P.x+fx*s,qz=P.z+fz*s;if(SOLIDS.some(o=>Math.abs(o.x-qx)<o.hx&&Math.abs(o.z-qz)<o.hz&&!(o.top!==undefined&&P.y+P.h>o.top+.3))){P.nearD=s;break}}}
   const nearK=.35+.65*clamp((P.nearD||3)/3,0,1);
   flash.intensity=P.light?(flick?rand(0,1.2):2.4*nearK*(P.batt<15?rand(.5,1):1)):0;
-  /* no Lambert a sombra de uma luz escurece TODAS as luzes na área dela; com a lanterna desligada o alcance vira quase zero e a sombra some */
+  /* lanterna desligada: o alcance vira quase zero e o mapa de sombra dela deixa de ser refeito a cada quadro (ver shadows.js) */
   flash.distance=P.light?34:.2;
   glow.intensity=P.light?.35:0;
   muzzle.intensity=Math.max(0,muzzle.intensity-dt*60);

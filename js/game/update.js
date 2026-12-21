@@ -139,7 +139,8 @@ function update(dt){
   /* VELOCIDADES DELE (m/s). Para comparar, você: agachado 1,8 · andando 3,4 · correndo 7,6.
      ronda 3,3 · indo embora 3,6 · voltando para a sua região 4 · investigando 4,3 · correndo até um barulho 5,8 · perseguindo 5,1 (+ aggro) */
   const aggro=P.bullets*.22+Math.min(.9,(P.deaths||0)*.25)+(isLate()?.6:0);
-  if(Wo.state==='dead'){
+  if(scareWolf(dt)){/* cena de susto no controle dele: ver scares.js */}
+  else if(Wo.state==='dead'){
     Wo.dieT+=dt;const k=Math.min(1,Wo.dieT/1.1);W.root.rotation.x=-k*Math.PI/2*.95;W.eyeL.intensity=.7*(1-k);
     if(Wo.dieT>1.2)W.eyes.forEach(e=>e.visible=false);
     if(Wo.dieT>3&&state==='play'){state='win';if(document.pointerLockElement)document.exitPointerLock();
@@ -165,11 +166,12 @@ function update(dt){
     if(gasped&&d<(inSealed?4:12)&&Wo.state!=='flee'&&Wo.state!=='chase'&&!huntOnPlayer()){Wo.state='investigate';Wo.target={x:P.x,z:P.z};Wo.search=0;Wo.clue=time}
     if(Wo.state==='flee'){
       Wo.flee-=dt;spd=7.5;tx=Wo.x-dx;tz=Wo.z-dz;
-      if(Wo.flee<=0){Wo.state='investigate';Wo.target={x:P.x+rand(-8,8),z:P.z+rand(-8,8)}}
+      if(Wo.flee<=0&&Wo.scared){/* depois de um susto ele some de verdade */Wo.scared=false;Wo.state='wander';Wo.leaveT=25;Wo.relief=rand(25,40);Wo.clue=-99;Wo.target=randPoint(true)}
+      else if(Wo.flee<=0){Wo.state='investigate';Wo.target={x:P.x+rand(-8,8),z:P.z+rand(-8,8)}}
     }else{
       if(canSee){
         if(Wo.state!=='chase'){Wo.state='chase';
-          if(time-Wo.lastChase>14){Wo.pause=1.1;roar(1,WP(5,1));say('Ele te viu',1.8);think('chase1','Ele me viu... corre, corre!',2.4)}
+          if(time-Wo.lastChase>14){Wo.pause=1.1;roar(1,WP(5,1));if(time-(SC.seen||-99)>60){SC.seen=time;sting(.7)}say('Ele te viu',1.8);think('chase1','Ele me viu... corre, corre!',2.4)}
           Wo.lastChase=time}
         Wo.lastSeen=time;Wo.lastPos={x:P.x,z:P.z};Wo.clue=time;
       }else if(Wo.state==='chase'&&!P.hidden&&!P.closet&&(d<hearR*1.3||d<7)){
@@ -343,6 +345,7 @@ function update(dt){
   flash.distance=P.light?34:.2;
   glow.intensity=P.light?.35:0;
   muzzle.intensity=Math.max(0,muzzle.intensity-dt*60);
+  updateScares(dt,moving);
   /* camera */
   shake=Math.max(0,shake-dt*1.5);
   /* movimento de câmera: balanço ao andar, mais forte correndo (com leve inclinação e campo de visão maior), tranco ao pular e ao cair */

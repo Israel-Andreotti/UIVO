@@ -59,7 +59,7 @@ function act(){
     n.o.locked=false;if(n.o.pad)n.o.pad.visible=false;burst('highpass',2500,.2,.1,0);think('lock1','A chave serviu!',2)}
   if(n.kind==='cont'){const c=n.o;c.open=!c.open;const pos={x:c.x,y:c.y0+.6,z:c.z,ref:2};
     if(c.kind==='drawer')burst('lowpass',380,.18,.28,pos);else if(c.kind==='locker'){burst('bandpass',1300,.12,.12,pos);thud(160,.25,pos,.06)}else creak();
-    if(c.open){c.seen=1;const it=c.item;if(!it||it.taken)think(null,pick(['Vazio.','Nada aqui.','Só poeira.']),1.6);
+    if(c.open){c.seen=1;const it=c.item;if(scareCont(c)){}else if(!it||it.taken)think(null,pick(['Vazio.','Nada aqui.','Só poeira.']),1.6);
       else if(tooEarly(it)){markSeen(it);think(null,SEENMSG[it.type],3);tip('Marcado no mapa (M).',2.4)}
       else think(null,({med:'Um curativo. Isso vai servir.',key:'Uma chavinha... de algum cadeado.',batt:'Pilhas! A lanterna agradece.',spray:'Spray de urso. Melhor que nada.',
         carbat:'Uma bateria de carro! É disso que eu preciso.',can:it.size==='bottle'?'Uma garrafa com gasolina.':'Gasolina!'})[it.type]||'Tem alguma coisa aqui.',2.2)}

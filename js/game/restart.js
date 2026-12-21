@@ -9,6 +9,7 @@ function respawn(){
   Object.assign(P,{x:CARX-.9,z:ROADZ-2.05,y:groundAt(CARX-.9,ROADZ-2.05),vy:0,onG:true,yaw:-Math.PI/2,pitch:0,stam:100,hp:100,exh:false,crouch:false,closet:false,cl:null,hidden:false,hold:false,holdBtn:false,
     lean:0,sus:0,gaspLock:0,h:1.7,lastHit:-99,refuel:0,heal:0,install:0,chop:0,vault:null,ladder:false,light:true,recoil:0});P.batt=Math.max(P.batt,35);
   Object.assign(Wo,{climb:false,y:undefined,vy:0,onG:true,leapT:0,pause:0,flee:0,dieT:0,siege:null,circle:null,lurkB:null,path:null,hunt:null,sniffSum:0,bored:0,lastSeen:-99,lastChase:-99,clue:-99});
+  scaresReset();
   wolfFar(Math.max(20,40-(P.deaths||0)*6));
   W.root.rotation.set(0,0,0);W.root.scale.set(1,1,1);W.head.scale.setScalar(1.2);W.eyes.forEach(e=>e.visible=true);W.eyeL.intensity=.7;
   redA=0;$('red').style.opacity=0;$('fear').style.opacity=0;shake=0;
@@ -16,7 +17,7 @@ function respawn(){
   think(null,P.deaths===1?'...Eu tô vivo? Acordei no carro. Ele ainda tá lá fora.':'De novo no carro... ele tá cada vez mais faminto.',3.4);
   if(dropped)think(null,'O que eu carregava ficou caído onde ele me pegou.',3.2);
   setObj()}
-function reset(){respawnReset();
+function reset(){respawnReset();scaresReset(true);SC.seen=-99;
   Object.assign(P,{x:CARX-.9,z:ROADZ-2.05,y:groundAt(CARX-.9,ROADZ-2.05),vy:0,onG:true,yaw:-Math.PI/2,pitch:0,stam:100,batt:100,light:true,run:false,exh:false,bullets:0,ammo:0,
     crouch:false,closet:false,hidden:false,breath:100,hold:false,holdBtn:false,sus:0,gaspLock:0,h:1.7,gun:false,recoil:0,bi:-1,seen:{},cl:null,hp:100,lastHit:-99,nearIt:null,fuel:0,pours:0,cells:0,can:false,refuel:0,deaths:0,canP:null,batP:null,slots:[],sel:'gun'});
   resetOpenings();

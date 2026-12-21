@@ -6,7 +6,7 @@ function frame(){
   else if(state==='intro')updateIntro(dt);
   else if(state==='escape')updateEscape(dt);
   relockHint(dt);
-  updateTalk(dt);
+  updateTalk(dt);updateMissionPop(dt);
   if(state==='play')updateThink(dt);else if(state!=='pause'){$('think').style.opacity=0}
   if(mapOpen&&state==='play')drawMap();else if(mapOpen){mapOpen=false;$('map').style.display='none';$('setbar').style.display='none'}
   if(capT>0){capT-=dt;if(capT<=0)$('cap').style.opacity=0}

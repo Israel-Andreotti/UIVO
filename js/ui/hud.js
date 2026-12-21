@@ -66,8 +66,9 @@ function setObj(){
   for(const r of rows)if(!P.objNew[r[0]])P.objNew[r[0]]=P.objInit?performance.now():1;P.objInit=true;
   const title=go?'Tudo pronto. Entre no carro e fuja!':!rows.length?'Descubra o que houve com o carro':'Conserte o carro e fuja da serra';
   let h=rows.map(([id,d,lb,rt])=>'<div class="mr'+(d?' done':'')+(performance.now()-(P.objNew[id]||0)<2400?' new':'')+'"><span class="bx">'+(d?'✓':'')+'</span><span class="ml">'+lb+'</span>'+rt+'</div>').join('');
-  if(!rows.length)h='<div class="mr unk"><span class="bx">?</span><span class="ml">O motor morreu do nada</span></div><div class="hint">Tente dar partida ou olhe debaixo do capô.</div>';
+  if(!rows.length)h='<div class="mr unk"><span class="bx">?</span><span class="ml">O motor morreu do nada</span></div>';
   else if(unk&&!go)h+='<div class="mr unk"><span class="bx">?</span><span class="ml">Pode haver mais algum problema…</span></div>';
+  missionNews(rows,go);
   $('mtit').textContent=title;if($('obj').dataset.h!==h){$('obj').dataset.h=h;$('obj').innerHTML=h;if(/ new"/.test(h))setTimeout(setObj,2500)}document.querySelector('#hud .mc').classList.toggle('go',go);
   $('mchips').innerHTML=(P.can?'<span>Nas mãos: '+(P.canP?canName(P.canP).toLowerCase():'gasolina')+'</span>':'')+(P.batCar?'<span>Nas mãos: bateria</span>':'')+(P.ammo&&!P.gun?'<span>Balas de prata: '+P.ammo+'</span>':'')+(P.key?'<span>Chavinha</span>':'')+(P.axe?'<span>Machado</span>':'');
   $('sub').textContent=['Pedras: '+(P.rocks||0),P.meds?'curativos: '+P.meds:'',P.spray?'spray: '+P.spray:''].filter(Boolean).join(' · ');

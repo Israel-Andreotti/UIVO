@@ -22,7 +22,7 @@ function reset(){respawnReset();
   for(const d of DOORS){d.open=true;d.broken=false;d.hp=5;setBlock(d.box,false);for(const o of d.obox)setLeaf(o,true)}
   for(const w of WINS){w.open=true;const j=OCC.indexOf(w.occ);if(j>=0)OCC.splice(j,1)}
   WALLGUN.visible=false;gunLight.intensity=0;fpGun.visible=false;fpCan.visible=false;fpBottle.visible=false;
-  CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);stopEngine();stopFuel();for(const k in talkSeen)delete talkSeen[k];talkQ.length=0;$('talk').style.display='none';P.know={};P.spot=[];P.reminded={};P.objNew={};P.objInit=false;P.startT=-9;P.install=0;batUIHide();HOOD.open=false;HOOD.t=0;fuelUIHide();
+  CAR.position.set(CARX,groundY(CARX,ROADZ),ROADZ);stopEngine();stopFuel();for(const k in talkSeen)delete talkSeen[k];talkQ.length=0;$('talk').style.display='none';P.know={};P.spot=[];P.reminded={};P.objNew={};P.objInit=false;P.mseen={};missionClear();P.startT=-9;P.install=0;batUIHide();HOOD.open=false;HOOD.t=0;fuelUIHide();
   
   Object.assign(Wo,{climb:false,clue:-99,hunt:null,sniffSum:0,x:rand(-15,15),z:-42,y:undefined,vy:0,onG:true,leapT:0,state:'wander',hp:4,siege:null,enraged:false,pause:0,flee:0,lastChase:-99,dieT:0,grace:12,lastSeen:-99});
   Wo.target=randPoint();queueMicrotask(wolfFar);
